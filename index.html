@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware Tester</title>
+<meta name="description" content="Test your keyboard, mouse, speakers, gamepad, camera and microphone, and see your system info — right in the browser.">
+<style>
+:root{
+  --bg:#0e1015;--panel:#161920;--panel2:#1d212a;--line:#2a2f3a;
+  --text:#e8eaef;--muted:#8a92a3;--accent:#4f8cff;--accent-soft:rgba(79,140,255,.14);
+  --ok:#35c98a;--ok-soft:rgba(53,201,138,.18);--warn:#ffb347;--bad:#ff5c5c;--radius:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--accent)}
+header{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,16,21,.92);backdrop-filter:blur(8px);z-index:10}
+header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8a5cff);display:grid;place-items:center;color:#fff;flex:none}
+.logo svg{width:18px;height:18px}
+main{max-width:1180px;margin:0 auto;padding:24px}
+footer{max-width:1180px;margin:0 auto;padding:8px 24px 32px;color:var(--muted);font-size:13px}
+button,.btn,select{font:inherit;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,background .15s}
+button:hover:not(:disabled),.btn:hover,select:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.active{background:var(--accent-soft);border-color:var(--accent)}
+select{padding-right:10px;max-width:280px}
+input[type=range]{accent-color:var(--accent)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.chk input{accent-color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hint{color:var(--muted);margin:0 0 16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.toolbar .spacer{flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .label{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.stat .value{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-word}
+.msg{border-radius:12px;padding:12px 14px;margin-bottom:16px;background:rgba(255,179,71,.1);border:1px solid rgba(255,179,71,.4);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg.bad{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.45)}
+.page-title{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.page-title h2{margin:0;font-size:22px}
+
+/* Home */
+.intro{margin:4px 0 22px}
+.intro h2{margin:0 0 4px;font-size:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;text-decoration:none;color:inherit;display:block}
+.card:hover{transform:translateY(-2px);border-color:var(--accent);background:#191d25}
+.card .icon{width:50px;height:50px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.card .icon svg{width:26px;height:26px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.badge{position:absolute;top:14px;right:14px;font-size:12px;color:var(--ok);background:var(--ok-soft);border-radius:20px;padding:2px 9px;font-weight:600}
+.reset-link{background:none;border:none;color:var(--muted);padding:0;font-size:13px;text-decoration:underline}
+
+/* Keyboard */
+.kb-scroll{overflow-x:auto;padding-bottom:6px}
+.kb{position:relative;width:100%;min-width:780px;aspect-ratio:23/6.5}
+.key{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:clamp(9px,1vw,13px);color:var(--muted);user-select:none;transition:background .06s,border-color .06s}
+.key.tested{background:var(--ok-soft);border-color:rgba(53,201,138,.6);color:var(--text)}
+.key.down{background:var(--accent);border-color:var(--accent);color:#fff}
+.other-keys{font-size:13px;color:var(--muted)}
+
+/* Mouse */
+.mouse-grid{display:grid;grid-template-columns:240px 1fr;gap:16px}
+@media(max-width:720px){.mouse-grid{grid-template-columns:1fr}}
+.mouse-svg{width:100%;max-width:200px;display:block;margin:0 auto}
+.m-body{fill:var(--panel2);stroke:var(--line);stroke-width:2}
+.m-btn{fill:#262b36;stroke:#3a4150;stroke-width:1.5;transition:fill .06s}
+.m-btn.tested{fill:rgba(53,201,138,.4)}
+.m-btn.down{fill:var(--accent)}
+.m-lbl{fill:var(--muted);font-size:11px}
+.mouse-area{position:relative;min-height:320px;border:2px dashed var(--line);border-radius:var(--radius);display:grid;place-items:center;text-align:center;user-select:none;cursor:crosshair;background:var(--panel)}
+.mouse-area .big{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums}
+.wheel-ind{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:34px;color:var(--accent);opacity:0;transition:opacity .25s}
+.wheel-ind.show{opacity:1;transition:none}
+
+/* Speakers */
+.spk-row{display:flex;gap:20px;justify-content:center;margin:8px 0 20px}
+.spk{width:150px;height:150px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--muted);transition:all .1s}
+.spk.on{border-color:var(--accent);color:#fff;background:var(--accent-soft);box-shadow:0 0 0 8px rgba(79,140,255,.12),0 0 40px rgba(79,140,255,.35)}
+.spk-section{margin-bottom:16px}
+.spk-section h3{margin:0 0 10px;font-size:15px}
+.freq{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.range-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.range-row input[type=range]{flex:1;min-width:180px}
+
+/* Gamepad */
+.gp{margin-bottom:16px}
+.gp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.gp-name{font-weight:650;font-size:16px}
+.gp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gp-body{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+@media(max-width:760px){.gp-body{grid-template-columns:1fr}}
+.sticks{display:flex;gap:20px;flex-wrap:wrap}
+.stick-wrap{text-align:center;width:140px}
+.stick{position:relative;width:130px;height:130px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);margin:0 auto 6px}
+.stick::before,.stick::after{content:"";position:absolute;background:var(--line)}
+.stick::before{left:50%;top:6px;bottom:6px;width:1px}
+.stick::after{top:50%;left:6px;right:6px;height:1px}
+.stick .dz{position:absolute;left:50%;top:50%;width:20%;height:20%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #445}
+.stick .dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);left:50%;top:50%;box-shadow:0 0 10px rgba(79,140,255,.6);z-index:1}
+.stick.pressed{border-color:var(--accent)}
+.lbl{font-size:12px;color:var(--muted)}
+.trigs{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.trig{display:flex;align-items:center;gap:10px}
+.trig .lbl{width:28px}
+.bar{flex:1;height:10px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.trig span{width:42px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.gp-buttons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.gbtn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:7px 9px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px;color:var(--muted)}
+.gbtn.tested{background:var(--ok-soft);border-color:rgba(53,201,138,.55);color:var(--text)}
+.gbtn.down{background:var(--accent);border-color:var(--accent);color:#fff}
+.gbtn b{font-weight:500;font-variant-numeric:tabular-nums}
+.axes{margin-top:14px;font-variant-numeric:tabular-nums}
+
+/* Camera */
+.video-wrap{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;display:grid;place-items:center}
+.video-wrap video{width:100%;height:100%;object-fit:contain;display:block}
+.video-wrap video.mirror{transform:scaleX(-1)}
+.placeholder{position:absolute;color:var(--muted)}
+.shots{display:flex;gap:10px;flex-wrap:wrap}
+.shots a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.shots img{display:block;height:90px}
+
+/* Microphone */
+.meter{position:relative;height:26px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-bottom:8px}
+.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ok) 0%,var(--ok) 65%,var(--warn) 85%,var(--bad) 100%);background-size:100% 100%;transition:width .05s linear}
+.meter-peak{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0}
+.row-between{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#aWave{width:100%;height:140px;display:block;margin-top:10px;background:var(--panel2);border-radius:10px}
+.rec{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.rec-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rec audio{width:100%;max-width:520px}
+button.recording{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* System info */
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.sys-grid h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.sys-grid h3 svg{width:18px;height:18px;color:var(--accent)}
+.sys-row{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.sys-row:first-of-type{border-top:none}
+.sys-row .k{color:var(--muted)}
+.sys-row .v{word-break:break-word}
+.sys-row .n{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></div>
+  <h1 id="title">Hardware Tester</h1>
+  <span style="flex:1"></span>
+  <button id="back" hidden>← All tests</button>
+</header>
+<main id="app"></main>
+<footer>Everything runs locally in your browser. Nothing is recorded or uploaded.</footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- "tested" badges ---------- */
+const STORE = 'hwtester-tested';
+let testedSet = new Set();
+try { testedSet = new Set(JSON.parse(localStorage.getItem(STORE) || '[]')); } catch (e) {}
+function markTested(id) {
+  if (testedSet.has(id)) return;
+  testedSet.add(id);
+  try { localStorage.setItem(STORE, JSON.stringify([...testedSet])); } catch (e) {}
+}
+
+/* ---------- icons ---------- */
+const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS = {
+  keyboard: svg('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'),
+  mouse: svg('<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>'),
+  speakers: svg('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
+  gamepad: svg('<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.96 3.43l-.7 5.02A3 3 0 0 0 5 17c1 0 1.6-.5 2.2-1.2L8.5 14h7l1.3 1.8c.6.7 1.2 1.2 2.2 1.2a3 3 0 0 0 2.96-3.55l-.7-5.02A4 4 0 0 0 17.3 5z"/>'),
+  camera: svg('<path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="2"/>'),
+  microphone: svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/>'),
+  sysinfo: svg('<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>'),
+  monitor: svg('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'),
+  memory: svg('<rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v10M10 7v10M14 7v10M18 7v10M4 17v3M20 17v3"/>'),
+  globe: svg('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'),
+  battery: svg('<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4"/>'),
+  gpu: svg('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="15" cy="12" r="3"/><path d="M6 10h3M6 14h3"/>'),
+};
+
+/* ---------- shared helpers ---------- */
+const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+function showMediaError(box, err, kind) {
+  let text;
+  const n = err && err.name;
+  if (!window.isSecureContext) {
+    text = `The ${kind} only works on a secure page (an address starting with <b>https://</b>).`;
+  } else if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    text = `This browser doesn't support ${kind} access.`;
+  } else if (n === 'NotAllowedError' || n === 'SecurityError') {
+    text = inFrame
+      ? `This tester is embedded inside another site, and that site blocks ${kind} access. Open it in its own tab instead.`
+      : `${kind[0].toUpperCase() + kind.slice(1)} access was blocked. Click the camera/lock icon in the address bar, allow access, and try again.`;
+  } else if (n === 'NotFoundError' || n === 'OverconstrainedError') {
+    text = `No ${kind} was found. Check that it's plugged in and enabled.`;
+  } else if (n === 'NotReadableError' || n === 'AbortError') {
+    text = `Your ${kind} seems to be in use by another app (Zoom, Teams, Discord…). Close it and try again.`;
+  } else {
+    text = `Couldn't start the ${kind}: ${esc(err && err.message || err)}`;
+  }
+  box.className = 'msg bad';
+  box.innerHTML = `<span>${text}</span>` + (inFrame ? ` <a class="btn primary" href="${esc(location.href)}" target="_blank" rel="noopener">Open in new tab ↗</a>` : '');
+  box.hidden = false;
+}
+
+async function fillDevices(select, kind, currentId) {
+  try {
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === kind);
+    const keep = select.value;
+    select.innerHTML = devs.map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || (kind === 'videoinput' ? 'Camera ' : 'Microphone ') + (i + 1))}</option>`).join('')
+      || `<option value="">No devices found</option>`;
+    const want = currentId || keep;
+    if (want && devs.some(d => d.deviceId === want)) select.value = want;
+  } catch (e) {}
+}
+
+/* =====================================================================
+   KEYBOARD
+   ===================================================================== */
+function renderKeyboard(el) {
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const META = isMac ? '⌘' : 'Win';
+  const K = [];
+  const row = (y, x, items) => {
+    for (const it of items) {
+      if (typeof it === 'number') { x += it; continue; }
+      const [code, label, w = 1] = it;
+      K.push({ code, label, x, y, w, h: 1 });
+      x += w;
+    }
+  };
+  const letters = s => [...s].map(c => ['Key' + c, c]);
+  const F = n => ['F' + n, 'F' + n];
+  row(0, 0, [['Escape', 'Esc'], 1, F(1), F(2), F(3), F(4), .5, F(5), F(6), F(7), F(8), .5, F(9), F(10), F(11), F(12), .5, ['PrintScreen', 'PrtSc'], ['ScrollLock', 'ScrLk'], ['Pause', 'Pause']]);
+  row(1.5, 0, [['Backquote', '`'], ...[1,2,3,4,5,6,7,8,9,0].map(d => ['Digit' + d, String(d)]), ['Minus', '-'], ['Equal', '='], ['Backspace', 'Backspace', 2], .5, ['Insert', 'Ins'], ['Home', 'Home'], ['PageUp', 'PgUp'], .5, ['NumLock', 'Num'], ['NumpadDivide', '/'], ['NumpadMultiply', '*'], ['NumpadSubtract', '−']]);
+  row(2.5, 0, [['Tab', 'Tab', 1.5], ...letters('QWERTYUIOP'), ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\', 1.5], .5, ['Delete', 'Del'], ['End', 'End'], ['PageDown', 'PgDn'], .5, ['Numpad7', '7'], ['Numpad8', '8'], ['Numpad9', '9']]);
+  K.push({ code: 'NumpadAdd', label: '+', x: 22, y: 2.5, w: 1, h: 2 });
+  row(3.5, 0, [['CapsLock', 'Caps', 1.75], ...letters('ASDFGHJKL'), ['Semicolon', ';'], ['Quote', "'"], ['Enter', 'Enter', 2.25], 4, ['Numpad4', '4'], ['Numpad5', '5'], ['Numpad6', '6']]);
+  row(4.5, 0, [['ShiftLeft', 'Shift', 2.25], ...letters('ZXCVBNM'), ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'Shift', 2.75], 1.5, ['ArrowUp', '↑'], 1.5, ['Numpad1', '1'], ['Numpad2', '2'], ['Numpad3', '3']]);
+  K.push({ code: 'NumpadEnter', label: 'Ent', x: 22, y: 4.5, w: 1, h: 2 });
+  row(5.5, 0, [['ControlLeft', 'Ctrl', 1.25], ['MetaLeft', META, 1.25], ['AltLeft', isMac ? '⌥' : 'Alt', 1.25], ['Space', 'Space', 6.25], ['AltRight', isMac ? '⌥' : 'Alt', 1.25], ['MetaRight', META, 1.25], ['ContextMenu', 'Menu', 1.25], ['ControlRight', 'Ctrl', 1.25], .5, ['ArrowLeft', '←'], ['ArrowDown', '↓'], ['ArrowRight', '→'], .5, ['Numpad0', '0', 2], ['NumpadDecimal', '.']]);
+
+  const W = 23, H = 6.5;
+  el.innerHTML = `
+    <p class="hint">Press every key. A key turns <b style="color:var(--accent)">blue</b> while held and <b style="color:var(--ok)">green</b> once it's been tested. Hold several keys together to check for ghosting.</p>
+    <div class="panel"><div class="kb-scroll"><div class="kb" id="kb">${K.map(k =>
+      `<div class="key" data-code="${k.code}" style="left:${k.x / W * 100}%;top:${k.y / H * 100}%;width:calc(${k.w / W * 100}% - 4px);height:calc(${k.h / H * 100}% - 4px)">${esc(k.label)}</div>`).join('')}</div></div></div>
+    <div class="stats">
+      <div class="stat"><div class="label">Last key</div><div class="value" id="kLast">—</div></div>
+      <div class="stat"><div class="label">event.code</div><div class="value" id="kCode">—</div></div>
+      <div class="stat"><div class="label">keyCode</div><div class="value" id="kNum">—</div></div>
+      <div class="stat"><div class="label">Held now</div><div class="value" id="kHeld">0</div></div>
+      <div class="stat"><div class="label">Most held at once</div><div class="value" id="kMax">0</div></div>
+      <div class="stat"><div class="label">Keys tested</div><div class="value" id="kCount">0 / ${K.length}</div></div>
+    </div>
+    <div class="toolbar"><button id="kReset">Reset</button><span class="other-keys" id="kOther"></span></div>
+    <p class="hint small">Some keys never reach the browser because the operating system handles them first: Fn, media keys, and sometimes Print Screen or the ${META} key. Browser shortcuts like Ctrl+W or Alt+F4 still work, so be careful.</p>`;
+
+  const map = new Map([...el.querySelectorAll('.key')].map(k => [k.dataset.code, k]));
+  const held = new Set(), done = new Set(), other = new Set();
+  let maxHeld = 0;
+  const upd = () => {
+    $('#kHeld').textContent = held.size;
+    $('#kMax').textContent = maxHeld;
+    $('#kCount').textContent = `${done.size} / ${K.length}`;
+    $('#kOther').textContent = other.size ? 'Other keys detected: ' + [...other].join(', ') : '';
+  };
+  const test = code => {
+    const k = map.get(code);
+    if (k) { k.classList.add('tested'); done.add(code); }
+    else if (code) other.add(code);
+  };
+  const onDown = e => {
+    e.preventDefault();
+    const code = e.code || 'Unidentified';
+    held.add(code); maxHeld = Math.max(maxHeld, held.size);
+    test(code);
+    map.get(code)?.classList.add('down');
+    $('#kLast').textContent = e.key === ' ' ? 'Space' : (e.key || '?');
+    $('#kCode').textContent = code;
+    $('#kNum').textContent = e.keyCode;
+    markTested('keyboard');
+    upd();
+  };
+  const onUp = e => {
+    e.preventDefault();
+    const code = e.code || 'Unidentified';
+    if (!held.has(code)) { // e.g. Print Screen only sends keyup on Windows
+      test(code);
+      const k = map.get(code);
+      if (k) { k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 150); }
+      $('#kLast').textContent = e.key || code; $('#kCode').textContent = code; $('#kNum').textContent = e.keyCode;
+    }
+    held.delete(code);
+    map.get(code)?.classList.remove('down');
+    upd();
+  };
+  const onBlur = () => { held.clear(); map.forEach(k => k.classList.remove('down')); upd(); };
+  $('#kReset').onclick = e => {
+    e.currentTarget.blur();
+    done.clear(); other.clear(); held.clear(); maxHeld = 0;
+    map.forEach(k => k.classList.remove('tested', 'down'));
+    ['kLast', 'kCode', 'kNum'].forEach(id => $('#' + id).textContent = '—');
+    upd();
+  };
+  window.addEventListener('keydown', onDown, true);
+  window.addEventListener('keyup', onUp, true);
+  window.addEventListener('blur', onBlur);
+  return () => {
+    window.removeEventListener('keydown', onDown, true);
+    window.removeEventListener('keyup', onUp, true);
+    window.removeEventListener('blur', onBlur);
+  };
+}
+
+/* =====================================================================
+   MOUSE
+   ===================================================================== */
+function renderMouse(el) {
+  el.innerHTML = `
+    <p class="hint">Click every button, scroll the wheel and move the mouse inside the box. On this page, right-click and the back/forward side buttons won't do their usual thing.</p>
+    <div class="mouse-grid">
+      <div class="panel">
+        <svg class="mouse-svg" viewBox="0 0 200 290">
+          <rect x="40" y="20" width="120" height="250" rx="60" class="m-body"/>
+          <path id="mb0" class="m-btn" d="M98 22 A58 58 0 0 0 42 80 L42 125 L98 125 Z"/>
+          <path id="mb2" class="m-btn" d="M102 22 A58 58 0 0 1 158 80 L158 125 L102 125 Z"/>
+          <rect id="mb1" class="m-btn" x="91" y="46" width="18" height="46" rx="9"/>
+          <rect id="mb4" class="m-btn" x="30" y="140" width="12" height="34" rx="5"/>
+          <rect id="mb3" class="m-btn" x="30" y="180" width="12" height="34" rx="5"/>
+          <text class="m-lbl" x="25" y="161" text-anchor="end">Fwd</text>
+          <text class="m-lbl" x="25" y="201" text-anchor="end">Back</text>
+        </svg>
+      </div>
+      <div class="mouse-area" id="mArea">
+        <div><div class="big" id="mPoll">— Hz</div><div class="muted small">Polling rate. Move the mouse quickly in circles here</div><div class="muted small" id="mPeak"></div><div class="muted small" id="mPos"></div></div>
+        <div class="wheel-ind" id="mWheel"></div>
+      </div>
+    </div>
+    <div class="stats" id="mStats"></div>
+    <div class="msg" id="mChatter" hidden></div>
+    <div class="toolbar"><button id="mReset">Reset</button></div>`;
+
+  const area = $('#mArea');
+  const NAMES = ['Left', 'Middle', 'Right', 'Back', 'Forward'];
+  let c;
+  const reset = () => { c = { b: [0, 0, 0, 0, 0], dbl: 0, up: 0, down: 0, tl: 0, tr: 0, chatter: 0 }; };
+  reset();
+  const upd = () => {
+    const s = [...NAMES.map((n, i) => [n + ' clicks', c.b[i]]), ['Double-clicks', c.dbl], ['Wheel up', c.up], ['Wheel down', c.down], ['Tilt left / right', c.tl + ' / ' + c.tr]];
+    $('#mStats').innerHTML = s.map(([l, v]) => `<div class="stat"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
+    const ch = $('#mChatter');
+    ch.hidden = !c.chatter;
+    ch.innerHTML = `⚠ Detected <b>${c.chatter}</b> left-click${c.chatter > 1 ? 's' : ''} less than 60 ms apart. If you only clicked once each time, your left button may be "double-clicking" by itself (switch chatter).`;
+  };
+  upd();
+
+  let lastLeft = 0;
+  const onDown = e => {
+    if (e.button === 1 || e.button > 2) e.preventDefault();
+    const b = $('#mb' + e.button);
+    if (b) b.classList.add('down', 'tested');
+    if (c.b[e.button] !== undefined) c.b[e.button]++;
+    if (e.button === 0) {
+      const now = performance.now();
+      if (now - lastLeft < 60) c.chatter++;
+      lastLeft = now;
+    }
+    markTested('mouse');
+    upd();
+  };
+  const onUp = e => {
+    if (e.button > 2) e.preventDefault();
+    $('#mb' + e.button)?.classList.remove('down');
+  };
+  const onAux = e => { if (e.button !== 0) e.preventDefault(); };
+  const onDbl = () => { c.dbl++; upd(); };
+  const onCtx = e => e.preventDefault();
+  let wheelT;
+  const onWheel = e => {
+    e.preventDefault();
+    const ind = $('#mWheel');
+    if (e.deltaY < 0) { c.up++; ind.textContent = '▲'; }
+    else if (e.deltaY > 0) { c.down++; ind.textContent = '▼'; }
+    if (e.deltaX < 0) { c.tl++; ind.textContent = '◀'; }
+    else if (e.deltaX > 0) { c.tr++; ind.textContent = '▶'; }
+    ind.classList.add('show'); clearTimeout(wheelT); wheelT = setTimeout(() => ind.classList.remove('show'), 120);
+    markTested('mouse');
+    upd();
+  };
+
+  // Polling rate
+  const raw = 'onpointerrawupdate' in window;
+  const evName = raw ? 'pointerrawupdate' : 'pointermove';
+  let cnt = 0, peak = 0;
+  const onMove = e => {
+    if (!area.contains(e.target)) return;
+    cnt += (!raw && e.getCoalescedEvents) ? Math.max(1, e.getCoalescedEvents().length) : 1;
+    $('#mPos').textContent = `x ${Math.round(e.offsetX)}, y ${Math.round(e.offsetY)}`;
+  };
+  const iv = setInterval(() => {
+    const rate = cnt * 2; cnt = 0;
+    if (rate > 0) {
+      $('#mPoll').textContent = rate + ' Hz';
+      if (rate > peak) { peak = rate; $('#mPeak').textContent = 'Peak: ' + peak + ' Hz'; }
+    } else $('#mPoll').textContent = (peak ? '0' : '—') + ' Hz';
+  }, 500);
+
+  $('#mReset').onclick = () => {
+    reset(); peak = 0; $('#mPeak').textContent = ''; $('#mPoll').textContent = '— Hz';
+    el.querySelectorAll('.m-btn').forEach(b => b.classList.remove('tested'));
+    upd();
+  };
+  window.addEventListener('mousedown', onDown, true);
+  window.addEventListener('mouseup', onUp, true);
+  window.addEventListener('auxclick', onAux, true);
+  window.addEventListener('dblclick', onDbl, true);
+  window.addEventListener('contextmenu', onCtx, true);
+  window.addEventListener(evName, onMove);
+  area.addEventListener('wheel', onWheel, { passive: false });
+  return () => {
+    clearInterval(iv);
+    window.removeEventListener('mousedown', onDown, true);
+    window.removeEventListener('mouseup', onUp, true);
+    window.removeEventListener('auxclick', onAux, true);
+    window.removeEventListener('dblclick', onDbl, true);
+    window.removeEventListener('contextmenu', onCtx, true);
+    window.removeEventListener(evName, onMove);
+  };
+}
+
+/* =====================================================================
+   SPEAKERS
+   ===================================================================== */
+function renderSpeakers(el) {
+  el.innerHTML = `
+    <p class="hint">Start with a low volume. The left and right circles light up to show which speaker should be playing.</p>
+    <div class="spk-row"><div class="spk" id="sL">L</div><div class="spk" id="sR">R</div></div>
+    <div class="panel spk-section">
+      <div class="range-row">
+        <span>Volume</span><input type="range" id="sVol" min="0" max="100" value="30"><span id="sVolV" style="width:42px">30%</span>
+        <span>Wave</span><select id="sWave"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option></select>
+      </div>
+    </div>
+    <div class="panel spk-section">
+      <h3>Channel test</h3>
+      <div class="toolbar" style="margin:0">
+        <button data-pan="-1">◀ Left</button><button data-pan="0">Both</button><button data-pan="1">Right ▶</button>
+        <button id="sAlt">Alternate L / R</button>
+      </div>
+    </div>
+    <div class="panel spk-section">
+      <h3>Test tone</h3>
+      <div class="range-row">
+        <div class="freq" id="sFreq" style="min-width:150px">440 Hz</div>
+        <input type="range" id="sFreqR" min="0" max="1000" value="${Math.round(Math.log(440 / 20) / Math.log(1000) * 1000)}">
+        <button id="sTone" class="primary">▶ Play tone</button>
+      </div>
+      <p class="muted small" style="margin:8px 0 0">Drag the slider from 20 Hz (deep bass) to 20 kHz (beyond most adults' hearing).</p>
+    </div>
+    <div class="panel spk-section">
+      <h3>Frequency sweep</h3>
+      <div class="range-row"><div class="freq" id="sSweepV" style="min-width:150px">20 Hz</div><button id="sSweep">▶ Sweep 20 Hz → 20 kHz (15 s)</button></div>
+      <p class="muted small" style="margin:8px 0 0">Listen for rattles, buzzing or points where the sound disappears.</p>
+    </div>
+    <button id="sStop">■ Stop all</button>`;
+
+  let ctx = null, master = null, voices = [], timers = [], raf = 0;
+  const vol = () => Math.pow($('#sVol').value / 100, 2);
+  const ac = () => {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = vol(); master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  };
+  const lights = pan => { $('#sL').classList.toggle('on', pan !== null && pan <= 0); $('#sR').classList.toggle('on', pan !== null && pan >= 0); };
+  const voice = (freq, pan) => {
+    ac();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = $('#sWave').value; o.frequency.value = freq;
+    g.gain.value = 0;
+    let node = g;
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); node = p; }
+    o.connect(g); node.connect(master);
+    o.start();
+    g.gain.setTargetAtTime(0.9, ctx.currentTime, 0.01);
+    const v = { o, g, pan, stop() { try { g.gain.setTargetAtTime(0, ctx.currentTime, 0.015); o.stop(ctx.currentTime + 0.12); } catch (e) {} } };
+    voices.push(v); lights(pan);
+    return v;
+  };
+  let toneV = null;
+  const stopAll = () => {
+    voices.forEach(v => v.stop()); voices = []; toneV = null;
+    timers.forEach(clearTimeout); timers = [];
+    cancelAnimationFrame(raf);
+    lights(null);
+    $('#sTone').textContent = '▶ Play tone';
+    $('#sSweep').classList.remove('active');
+  };
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  el.querySelectorAll('[data-pan]').forEach(b => b.onclick = () => {
+    stopAll(); markTested('speakers');
+    const v = voice(440, +b.dataset.pan);
+    later(() => { v.stop(); lights(null); }, 1500);
+  });
+  $('#sAlt').onclick = () => {
+    stopAll(); markTested('speakers');
+    [-1, 1, -1, 1].forEach((pan, i) => later(() => {
+      voices.forEach(v => v.stop()); voices = [];
+      voice(440, pan);
+      if (i === 3) later(() => stopAll(), 700);
+    }, i * 800));
+  };
+  const sliderFreq = () => Math.round(20 * Math.pow(1000, $('#sFreqR').value / 1000));
+  const fmt = f => f >= 1000 ? (f / 1000).toFixed(f >= 10000 ? 1 : 2) + ' kHz' : Math.round(f) + ' Hz';
+  $('#sFreqR').oninput = () => {
+    const f = sliderFreq(); $('#sFreq').textContent = fmt(f);
+    if (toneV) toneV.o.frequency.setTargetAtTime(f, ctx.currentTime, 0.02);
+  };
+  $('#sTone').onclick = () => {
+    if (toneV) { stopAll(); return; }
+    stopAll(); markTested('speakers');
+    toneV = voice(sliderFreq(), 0);
+    $('#sTone').textContent = '■ Stop tone';
+  };
+  $('#sSweep').onclick = () => {
+    stopAll(); markTested('speakers');
+    const v = voice(20, 0), t0 = ctx.currentTime, D = 15;
+    v.o.frequency.setValueAtTime(20, t0);
+    v.o.frequency.exponentialRampToValueAtTime(20000, t0 + D);
+    $('#sSweep').classList.add('active');
+    const tick = () => {
+      const p = Math.min(1, (ctx.currentTime - t0) / D);
+      $('#sSweepV').textContent = fmt(20 * Math.pow(1000, p));
+      if (p < 1) raf = requestAnimationFrame(tick); else stopAll();
+    };
+    tick();
+  };
+  $('#sVol').oninput = () => {
+    $('#sVolV').textContent = $('#sVol').value + '%';
+    if (master) master.gain.setTargetAtTime(vol(), ctx.currentTime, 0.02);
+  };
+  $('#sWave').onchange = () => voices.forEach(v => { v.o.type = $('#sWave').value; });
+  $('#sStop').onclick = stopAll;
+  return () => { stopAll(); if (ctx) ctx.close(); };
+}
+
+/* =====================================================================
+   GAMEPAD
+   ===================================================================== */
+function renderGamepad(el) {
+  const STD = ['A / ✕', 'B / ○', 'X / □', 'Y / △', 'LB / L1', 'RB / R1', 'LT / L2', 'RT / R2', 'Back / Share', 'Start / Options', 'L-stick press', 'R-stick press', 'D-pad Up', 'D-pad Down', 'D-pad Left', 'D-pad Right', 'Home / PS', 'Touchpad'];
+  el.innerHTML = `
+    <div class="msg" id="gpHint"><span>🎮 Connect a controller and <b>press any button</b>. Browsers only detect a gamepad after its first button press.</span></div>
+    <div id="gpList"></div>
+    <p class="hint small">Stick drift: with the sticks untouched, both values should stay close to 0.00. Values above about 0.10 while untouched usually mean drift.</p>`;
+  if (!navigator.getGamepads) {
+    $('#gpHint').className = 'msg bad';
+    $('#gpHint').innerHTML = 'This browser does not support the Gamepad API.';
+    return;
+  }
+  const panels = new Map();
+  let raf;
+  const make = gp => {
+    const d = document.createElement('div');
+    d.className = 'panel gp';
+    const std = gp.mapping === 'standard';
+    const name = gp.id.replace(/\(.*?Vendor.*?\)/i, '').trim() || gp.id;
+    d.innerHTML = `
+      <div class="gp-head">
+        <div><div class="gp-name">${esc(name)}</div><div class="muted small">Slot ${gp.index + 1} · ${gp.buttons.length} buttons · ${gp.axes.length} axes · ${std ? 'standard layout' : 'non-standard layout'}</div></div>
+        <div class="gp-actions"><button data-r="0.3,0">Light rumble</button><button data-r="1,1">Strong rumble</button></div>
+      </div>
+      <div class="gp-body">
+        <div class="sticks">
+          <div class="stick-wrap"><div class="stick" data-s="0"><div class="dz"></div><div class="dot"></div></div><div class="lbl">Left stick</div><div class="small s-val">0.00, 0.00</div></div>
+          <div class="stick-wrap"><div class="stick" data-s="1"><div class="dz"></div><div class="dot"></div></div><div class="lbl">Right stick</div><div class="small s-val">0.00, 0.00</div></div>
+        </div>
+        <div>
+          ${std ? `<div class="trigs">
+            <div class="trig"><span class="lbl">LT</span><div class="bar"><i data-t="6"></i></div><span data-tv="6">0%</span></div>
+            <div class="trig"><span class="lbl">RT</span><div class="bar"><i data-t="7"></i></div><span data-tv="7">0%</span></div>
+          </div>` : ''}
+          <div class="gp-buttons">${gp.buttons.map((b, i) => `<div class="gbtn" data-b="${i}"><span>${std && STD[i] ? STD[i] : 'Button ' + i}</span><b></b></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="small muted axes"></div>`;
+    const act = gp.vibrationActuator;
+    d.querySelectorAll('[data-r]').forEach(b => {
+      if (!act) { b.disabled = true; b.title = 'Vibration is not supported by this controller or browser'; return; }
+      b.onclick = () => {
+        const [s, w] = b.dataset.r.split(',').map(Number);
+        const live = navigator.getGamepads()[gp.index];
+        live?.vibrationActuator?.playEffect('dual-rumble', { startDelay: 0, duration: 700, strongMagnitude: s, weakMagnitude: Math.max(w, 0.5) }).catch(() => {});
+      };
+    });
+    if (!act) d.querySelector('.gp-actions').insertAdjacentHTML('beforeend', '<span class="muted small">Vibration not supported here</span>');
+    $('#gpList').appendChild(d);
+    return { el: d, id: gp.id, btns: [...d.querySelectorAll('.gbtn')], sticks: [...d.querySelectorAll('.stick')], vals: [...d.querySelectorAll('.s-val')], axes: d.querySelector('.axes') };
+  };
+  const loop = () => {
+    const pads = [...navigator.getGamepads()].filter(Boolean);
+    $('#gpHint').hidden = pads.length > 0;
+    const seen = new Set();
+    for (const gp of pads) {
+      seen.add(gp.index);
+      let p = panels.get(gp.index);
+      if (!p || p.id !== gp.id) { if (p) p.el.remove(); p = make(gp); panels.set(gp.index, p); markTested('gamepad'); }
+      gp.buttons.forEach((b, i) => {
+        const e = p.btns[i]; if (!e) return;
+        const on = b.pressed || b.value > 0.1;
+        e.classList.toggle('down', on);
+        if (on) e.classList.add('tested');
+        e.lastChild.textContent = b.value > 0 && b.value < 1 ? b.value.toFixed(2) : '';
+      });
+      [6, 7].forEach(i => {
+        const bar = p.el.querySelector(`[data-t="${i}"]`);
+        if (bar && gp.buttons[i]) { const v = gp.buttons[i].value; bar.style.width = v * 100 + '%'; p.el.querySelector(`[data-tv="${i}"]`).textContent = Math.round(v * 100) + '%'; }
+      });
+      p.sticks.forEach((s, k) => {
+        const x = gp.axes[k * 2] || 0, y = gp.axes[k * 2 + 1] || 0;
+        s.querySelector('.dot').style.left = 50 + x * 50 + '%';
+        s.querySelector('.dot').style.top = 50 + y * 50 + '%';
+        s.classList.toggle('pressed', !!(gp.buttons[10 + k] && gp.buttons[10 + k].pressed));
+        p.vals[k].textContent = `${x.toFixed(2)}, ${y.toFixed(2)}`;
+      });
+      p.axes.textContent = 'Raw axes: ' + gp.axes.map((a, i) => `${i}: ${a.toFixed(3)}`).join('   ');
+    }
+    for (const [i, p] of panels) if (!seen.has(i)) { p.el.remove(); panels.delete(i); }
+    raf = requestAnimationFrame(loop);
+  };
+  loop();
+  return () => cancelAnimationFrame(raf);
+}
+
+/* =====================================================================
+   CAMERA
+   ===================================================================== */
+function renderCamera(el) {
+  el.innerHTML = `
+    <div class="toolbar">
+      <button class="primary" id="cStart">Start camera</button>
+      <select id="cDev"><option value="">Default camera</option></select>
+      <select id="cRes"><option value="640x480">480p</option><option value="1280x720" selected>720p</option><option value="1920x1080">1080p</option><option value="3840x2160">4K</option></select>
+      <label class="chk"><input type="checkbox" id="cMirror" checked> Mirror</label>
+      <button id="cSnap" disabled>📸 Snapshot</button>
+    </div>
+    <div class="msg" id="cMsg" hidden></div>
+    <div class="video-wrap"><video id="cVid" class="mirror" autoplay playsinline muted></video><div class="placeholder" id="cPh">Camera is off</div></div>
+    <div class="stats">
+      <div class="stat"><div class="label">Resolution</div><div class="value" id="cR">—</div></div>
+      <div class="stat"><div class="label">Frame rate</div><div class="value" id="cF">—</div></div>
+      <div class="stat"><div class="label">Max supported</div><div class="value" id="cMax">—</div></div>
+      <div class="stat"><div class="label">Camera</div><div class="value" id="cN" style="font-size:14px">—</div></div>
+    </div>
+    <div class="shots" id="cShots"></div>`;
+  const vid = $('#cVid');
+  let stream = null, fpsId = 0, frames = 0, fpsIv = 0, alive = true;
+  const urls = [];
+  const stop = () => {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; vid.srcObject = null;
+    clearInterval(fpsIv);
+    if (fpsId && vid.cancelVideoFrameCallback) vid.cancelVideoFrameCallback(fpsId);
+    $('#cPh').hidden = false; $('#cSnap').disabled = true;
+    $('#cStart').textContent = 'Start camera'; $('#cStart').classList.add('primary');
+  };
+  const start = async () => {
+    stop();
+    $('#cMsg').hidden = true;
+    const [w, h] = $('#cRes').value.split('x').map(Number);
+    const dev = $('#cDev').value;
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error('unsupported');
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { deviceId: dev ? { exact: dev } : undefined, width: { ideal: w }, height: { ideal: h } } });
+      if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
+    } catch (e) { stream = null; showMediaError($('#cMsg'), e, 'camera'); return; }
+    markTested('camera');
+    vid.srcObject = stream;
+    $('#cPh').hidden = true; $('#cSnap').disabled = false;
+    $('#cStart').textContent = 'Stop camera'; $('#cStart').classList.remove('primary');
+    const track = stream.getVideoTracks()[0];
+    await fillDevices($('#cDev'), 'videoinput', track.getSettings().deviceId);
+    $('#cN').textContent = track.label || '—';
+    const caps = track.getCapabilities ? track.getCapabilities() : null;
+    $('#cMax').textContent = caps && caps.width ? `${caps.width.max}×${caps.height.max}${caps.frameRate ? ' @ ' + Math.round(caps.frameRate.max) + ' fps' : ''}` : 'Unknown';
+    const showRes = () => { $('#cR').textContent = vid.videoWidth ? `${vid.videoWidth}×${vid.videoHeight}` : '—'; };
+    vid.onloadedmetadata = vid.onresize = showRes;
+    if (vid.requestVideoFrameCallback) {
+      const cb = () => { frames++; fpsId = vid.requestVideoFrameCallback(cb); };
+      fpsId = vid.requestVideoFrameCallback(cb);
+      fpsIv = setInterval(() => { $('#cF').textContent = frames + ' fps'; frames = 0; showRes(); }, 1000);
+    } else {
+      const fr = track.getSettings().frameRate;
+      $('#cF').textContent = fr ? Math.round(fr) + ' fps' : '—';
+    }
+  };
+  $('#cStart').onclick = () => stream ? stop() : start();
+  $('#cDev').onchange = $('#cRes').onchange = () => { if (stream) start(); };
+  $('#cMirror').onchange = () => vid.classList.toggle('mirror', $('#cMirror').checked);
+  $('#cSnap').onclick = () => {
+    const c = document.createElement('canvas');
+    c.width = vid.videoWidth; c.height = vid.videoHeight;
+    const g = c.getContext('2d');
+    if ($('#cMirror').checked) { g.translate(c.width, 0); g.scale(-1, 1); }
+    g.drawImage(vid, 0, 0);
+    c.toBlob(b => {
+      const u = URL.createObjectURL(b); urls.push(u);
+      const a = document.createElement('a');
+      a.href = u; a.download = `camera-test-${Date.now()}.png`; a.title = 'Click to download';
+      a.innerHTML = `<img src="${u}" alt="Snapshot">`;
+      $('#cShots').prepend(a);
+    }, 'image/png');
+  };
+  return () => { alive = false; stop(); urls.forEach(URL.revokeObjectURL); };
+}
+
+/* =====================================================================
+   MICROPHONE
+   ===================================================================== */
+function renderMic(el) {
+  el.innerHTML = `
+    <div class="toolbar">
+      <button class="primary" id="aStart">Start microphone</button>
+      <select id="aDev"><option value="">Default microphone</option></select>
+      <label class="chk"><input type="checkbox" id="aEC"> Echo cancellation</label>
+      <label class="chk"><input type="checkbox" id="aNS"> Noise suppression</label>
+      <label class="chk"><input type="checkbox" id="aAGC"> Auto gain</label>
+    </div>
+    <div class="msg" id="aMsg" hidden></div>
+    <div class="panel">
+      <div class="meter"><div class="meter-fill" id="aFill"></div><div class="meter-peak" id="aPeak"></div></div>
+      <div class="row-between small muted"><span id="aDb">Level: —</span><span id="aInfo"></span></div>
+      <canvas id="aWave"></canvas>
+    </div>
+    <div class="panel rec">
+      <div class="rec-row"><button id="aRec" disabled>● Record (up to 10 s)</button><span id="aTimer" class="muted"></span></div>
+      <div class="muted small" id="aRecHint">Start the microphone, record a few words, and the recording will play back automatically.</div>
+      <audio id="aPlay" controls hidden></audio>
+      <label class="chk"><input type="checkbox" id="aMon" disabled> Hear yourself live (use headphones to avoid feedback)</label>
+    </div>`;
+  let stream = null, ctx = null, an = null, src = null, mon = null, raf = 0, rec = null, chunks = [], recT0 = 0, recIv = 0, url = null, alive = true, peak = 0;
+  const cv = $('#aWave'), g = cv.getContext('2d');
+  const stopRec = () => { if (rec && rec.state !== 'inactive') rec.stop(); };
+  const stop = () => {
+    stopRec();
+    cancelAnimationFrame(raf);
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (ctx) ctx.close();
+    stream = ctx = an = src = mon = null;
+    $('#aRec').disabled = true; $('#aMon').disabled = true; $('#aMon').checked = false;
+    $('#aStart').textContent = 'Start microphone'; $('#aStart').classList.add('primary');
+    $('#aFill').style.width = '0'; $('#aPeak').style.left = '0'; $('#aDb').textContent = 'Level: —';
+    g.clearRect(0, 0, cv.width, cv.height);
+  };
+  const start = async () => {
+    stop();
+    $('#aMsg').hidden = true;
+    const dev = $('#aDev').value;
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error('unsupported');
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: dev ? { exact: dev } : undefined, echoCancellation: $('#aEC').checked, noiseSuppression: $('#aNS').checked, autoGainControl: $('#aAGC').checked }, video: false });
+      if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
+    } catch (e) { stream = null; showMediaError($('#aMsg'), e, 'microphone'); return; }
+    markTested('microphone');
+    const track = stream.getAudioTracks()[0];
+    await fillDevices($('#aDev'), 'audioinput', track.getSettings().deviceId);
+    const st = track.getSettings();
+    $('#aInfo').textContent = [track.label, st.sampleRate && (st.sampleRate / 1000) + ' kHz', st.channelCount && (st.channelCount === 1 ? 'mono' : st.channelCount + ' ch')].filter(Boolean).join(' · ');
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    src = ctx.createMediaStreamSource(stream);
+    an = ctx.createAnalyser(); an.fftSize = 2048;
+    mon = ctx.createGain(); mon.gain.value = 0;
+    src.connect(an); src.connect(mon); mon.connect(ctx.destination);
+    $('#aRec').disabled = !window.MediaRecorder; $('#aMon').disabled = false;
+    if (!window.MediaRecorder) $('#aRecHint').textContent = 'Recording is not supported in this browser.';
+    $('#aStart').textContent = 'Stop microphone'; $('#aStart').classList.remove('primary');
+    const buf = new Float32Array(an.fftSize);
+    const draw = () => {
+      an.getFloatTimeDomainData(buf);
+      let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      const rms = Math.sqrt(sum / buf.length);
+      const db = rms > 0 ? 20 * Math.log10(rms) : -100;
+      const pct = Math.max(0, Math.min(100, (db + 60) / 60 * 100));
+      peak = Math.max(pct, peak - 0.4);
+      $('#aFill').style.width = pct + '%';
+      $('#aPeak').style.left = peak + '%';
+      $('#aDb').textContent = 'Level: ' + (db < -99 ? '−∞' : db.toFixed(1)) + ' dB';
+      const dpr = window.devicePixelRatio || 1, W = cv.clientWidth * dpr, H = cv.clientHeight * dpr;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      g.clearRect(0, 0, W, H);
+      g.lineWidth = 2 * dpr; g.strokeStyle = '#4f8cff'; g.beginPath();
+      const step = buf.length / W;
+      for (let x = 0; x < W; x++) { const y = H / 2 + buf[Math.floor(x * step)] * H / 2 * 0.95; x ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.stroke();
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+  };
+  $('#aStart').onclick = () => stream ? stop() : start();
+  ['aDev', 'aEC', 'aNS', 'aAGC'].forEach(id => $('#' + id).onchange = () => { if (stream) start(); });
+  $('#aMon').onchange = () => { if (mon) mon.gain.setTargetAtTime($('#aMon').checked ? 1 : 0, ctx.currentTime, 0.02); };
+  $('#aRec').onclick = () => {
+    if (rec && rec.state === 'recording') { stopRec(); return; }
+    chunks = [];
+    try { rec = new MediaRecorder(stream); } catch (e) { $('#aRecHint').textContent = 'Recording failed: ' + e.message; return; }
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      clearInterval(recIv);
+      $('#aRec').textContent = '● Record again (up to 10 s)'; $('#aRec').classList.remove('recording');
+      $('#aTimer').textContent = '';
+      if (!chunks.length) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }));
+      const p = $('#aPlay'); p.src = url; p.hidden = false;
+      $('#aRecHint').textContent = 'Playing back your recording…';
+      p.onended = () => { $('#aRecHint').textContent = 'Use the player to listen again.'; };
+      p.play().catch(() => { $('#aRecHint').textContent = 'Press play to hear your recording.'; });
+    };
+    rec.start();
+    recT0 = performance.now();
+    $('#aRec').textContent = '■ Stop & play back'; $('#aRec').classList.add('recording');
+    $('#aRecHint').textContent = 'Recording… say something!';
+    recIv = setInterval(() => {
+      const s = (performance.now() - recT0) / 1000;
+      $('#aTimer').textContent = s.toFixed(1) + ' s / 10 s';
+      if (s >= 10) stopRec();
+    }, 100);
+  };
+  return () => { alive = false; stop(); clearInterval(recIv); if (url) URL.revokeObjectURL(url); };
+}
+
+/* =====================================================================
+   SYSTEM INFO
+   ===================================================================== */
+function webglInfo() {
+  try {
+    const c = document.createElement('canvas');
+    let gl = c.getContext('webgl2'), ver = 'WebGL 2';
+    if (!gl) { gl = c.getContext('webgl') || c.getContext('experimental-webgl'); ver = 'WebGL 1'; }
+    if (!gl) return null;
+    let vendor = gl.getParameter(gl.VENDOR), renderer = gl.getParameter(gl.RENDERER);
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    if (ext) { vendor = gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) || vendor; renderer = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || renderer; }
+    const info = { vendor, renderer, ver, maxTex: gl.getParameter(gl.MAX_TEXTURE_SIZE) };
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return info;
+  } catch (e) { return null; }
+}
+function cleanGpu(r) {
+  if (!r) return r;
+  let name = r;
+  const m = r.match(/^ANGLE \((.*)\)$/);
+  if (m) { const parts = m[1].split(', '); name = parts.length >= 2 ? parts[1] : parts[0]; }
+  return name.replace(/^ANGLE Metal Renderer:\s*/i, '').replace(/\s*\(0x[0-9a-f]+\)/ig, '').replace(/\s+(Direct3D|OpenGL|Vulkan|vs_\d).*$/i, '').replace(/\/PCIe\/SSE2$/, '').trim();
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+async function webgpuInfo() {
+  if (!navigator.gpu) return null;
+  try {
+    const a = await withTimeout(navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), 3000);
+    if (!a) return null;
+    const i = a.info || (a.requestAdapterInfo ? await withTimeout(a.requestAdapterInfo(), 2000) : null);
+    return i ? { vendor: i.vendor, arch: i.architecture, desc: i.description } : {};
+  } catch (e) { return null; }
+}
+function measureHz() {
+  return new Promise(res => {
+    const t = []; let last = 0, n = 0;
+    const f = ts => {
+      if (last) t.push(ts - last);
+      last = ts;
+      if (++n < 90) requestAnimationFrame(f);
+      else {
+        t.sort((a, b) => a - b);
+        const hz = 1000 / t[Math.floor(t.length / 2)];
+        const common = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280, 300, 360, 480, 500];
+        const near = common.find(c => Math.abs(c - hz) / c < 0.04);
+        res(near || Math.round(hz));
+      }
+    };
+    requestAnimationFrame(f);
+  });
+}
+function detectOS(hi) {
+  const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  let m;
+  if (/Win/i.test(plat) || /Windows NT/.test(ua)) {
+    if (hi.platformVersion) { const maj = parseInt(hi.platformVersion, 10); return maj >= 13 ? 'Windows 11' : maj > 0 ? 'Windows 10' : 'Windows 7 / 8.1'; }
+    return 'Windows 10 or 11';
+  }
+  if (/Android/i.test(ua) || plat === 'Android') return 'Android' + ((m = ua.match(/Android ([\d.]+)/)) ? ' ' + m[1] : hi.platformVersion ? ' ' + hi.platformVersion : '');
+  if (/iPhone|iPad|iPod/.test(ua)) return 'iOS / iPadOS' + ((m = ua.match(/OS (\d+[_\d]*)/)) ? ' ' + m[1].replace(/_/g, '.') : '');
+  if (/Mac/.test(plat) || /Mac OS X/.test(ua)) {
+    if (navigator.maxTouchPoints > 1) return 'iPadOS';
+    return 'macOS' + (hi.platformVersion ? ' ' + hi.platformVersion : '');
+  }
+  if (/CrOS/.test(ua) || /Chrome OS/i.test(plat)) return 'ChromeOS';
+  if (/Linux/i.test(plat) || /Linux/.test(ua)) return 'Linux';
+  return plat || 'Unknown';
+}
+function detectBrowser(hi) {
+  const list = hi.fullVersionList || (navigator.userAgentData && navigator.userAgentData.brands);
+  if (list && list.length) {
+    const real = list.filter(b => !/Not.?A.?Brand/i.test(b.brand));
+    const pick = real.find(b => b.brand !== 'Chromium') || real[0];
+    if (pick) return `${pick.brand} ${pick.version}`;
+  }
+  const ua = navigator.userAgent; let m;
+  if ((m = ua.match(/Edg\/([\d.]+)/))) return 'Microsoft Edge ' + m[1];
+  if ((m = ua.match(/OPR\/([\d.]+)/))) return 'Opera ' + m[1];
+  if ((m = ua.match(/Firefox\/([\d.]+)/))) return 'Firefox ' + m[1];
+  if ((m = ua.match(/Chrome\/([\d.]+)/))) return 'Chrome ' + m[1];
+  if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
+  return 'Unknown';
+}
+function renderSysinfo(el) {
+  el.innerHTML = `
+    <p class="hint">This is what your browser is willing to share. For privacy, browsers hide some details such as the exact CPU model, and they cap the reported RAM.</p>
+    <div class="toolbar"><button id="sysCopy">Copy as text</button><span class="muted small" id="sysCopied"></span></div>
+    <div class="sys-grid" id="sys"><div class="panel muted">Detecting your hardware…</div></div>`;
+  markTested('sysinfo');
+  let alive = true;
+  let groups = [];
+  (async () => {
+    let hi = {};
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      try { hi = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'model', 'platformVersion', 'fullVersionList']); } catch (e) {}
+    }
+    const ua = navigator.userAgent;
+    const [gpu2, hz, batt] = await Promise.all([
+      webgpuInfo(), measureHz(),
+      navigator.getBattery ? withTimeout(navigator.getBattery().catch(() => null), 2000) : null,
+    ]);
+    if (!alive) return;
+    const gl = webglInfo();
+
+    // Processor
+    let arch = hi.architecture ? (hi.architecture === 'x86' && hi.bitness === '64' ? 'x86-64 (64-bit)' : `${hi.architecture}${hi.bitness ? ' (' + hi.bitness + '-bit)' : ''}`) : null;
+    if (!arch) arch = /arm|aarch64/i.test(ua) ? 'ARM' : /x86_64|Win64|x64|amd64|WOW64/i.test(ua) ? 'x86-64 (64-bit)' : null;
+    const cpu = [
+      ['Logical processors', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' threads' : 'Not reported', 'Usually physical cores × 2 on CPUs with Hyper-Threading / SMT'],
+      ['Architecture', arch || 'Not reported'],
+      ['Model name', 'Not available', 'Browsers don\'t expose the CPU model'],
+    ];
+    // GPU
+    const gpuRows = [];
+    if (gl) {
+      gpuRows.push(['Graphics card', cleanGpu(gl.renderer) || 'Hidden by browser']);
+      if (gpu2 && gpu2.vendor) gpuRows.push(['Vendor', gpu2.vendor[0].toUpperCase() + gpu2.vendor.slice(1) + (gpu2.arch ? ' · ' + gpu2.arch : '')]);
+      else if (gl.vendor) gpuRows.push(['Vendor', gl.vendor]);
+      gpuRows.push(['Renderer string', gl.renderer, 'Raw value reported by WebGL']);
+      gpuRows.push(['Graphics APIs', [gl.ver, gpu2 ? 'WebGPU' : null].filter(Boolean).join(', ')]);
+      gpuRows.push(['Max texture size', gl.maxTex + ' px']);
+    } else gpuRows.push(['Graphics card', 'Unavailable', 'WebGL is disabled or unsupported']);
+    // Memory
+    const dm = navigator.deviceMemory;
+    const mem = [
+      ['RAM', dm ? (dm >= 8 ? `At least ${dm} GB` : `About ${dm} GB`) : 'Not reported', dm ? 'Browsers round this value and cap it (often at 8 GB)' : 'This browser doesn\'t share memory size'],
+    ];
+    // Display
+    const dpr = window.devicePixelRatio || 1;
+    const disp = [
+      ['Screen resolution', `${Math.round(screen.width * dpr)} × ${Math.round(screen.height * dpr)}`, `${screen.width} × ${screen.height} at ${Math.round(dpr * 100)}% scaling`],
+      ['Refresh rate', '≈ ' + hz + ' Hz', 'Measured. May read lower if the browser throttles or battery saver is on'],
+      ['Color depth', screen.colorDepth + '-bit'],
+      ['HDR', matchMedia('(dynamic-range: high)').matches ? 'Supported' : 'Not detected'],
+      ['Touch screen', navigator.maxTouchPoints > 0 ? `Yes (${navigator.maxTouchPoints} touch points)` : 'No'],
+    ];
+    // System
+    const sys = [
+      ['Operating system', detectOS(hi)],
+      ['Browser', detectBrowser(hi)],
+      ['Device model', hi.model || null],
+      ['Language', navigator.language],
+      ['Time zone', Intl.DateTimeFormat().resolvedOptions().timeZone],
+      ['Connection', navigator.connection && navigator.connection.effectiveType ? `${navigator.connection.effectiveType.toUpperCase()}${navigator.connection.downlink ? ' · ~' + navigator.connection.downlink + ' Mbps' : ''}` : null, 'Browser estimate, not a speed test'],
+    ].filter(r => r[1]);
+    groups = [
+      ['Processor', ICONS.sysinfo, cpu],
+      ['Graphics', ICONS.gpu, gpuRows],
+      ['Memory', ICONS.memory, mem],
+      ['Display', ICONS.monitor, disp],
+      ['System & browser', ICONS.globe, sys],
+    ];
+    if (batt) groups.push(['Battery', ICONS.battery, [
+      ['Level', Math.round(batt.level * 100) + '%'],
+      ['Status', batt.charging ? 'Charging' + (isFinite(batt.chargingTime) && batt.chargingTime > 0 ? ` (full in ~${Math.round(batt.chargingTime / 60)} min)` : '') : 'On battery' + (isFinite(batt.dischargingTime) ? ` (~${Math.round(batt.dischargingTime / 60)} min left)` : '')],
+    ]]);
+    $('#sys').innerHTML = groups.map(([t, ic, rows]) => `
+      <div class="panel"><h3>${ic}${t}</h3>${rows.map(([k, v, n]) => `<div class="sys-row"><div class="k">${esc(k)}</div><div class="v">${esc(v)}${n ? `<span class="n">${esc(n)}</span>` : ''}</div></div>`).join('')}</div>`).join('');
+  })();
+  $('#sysCopy').onclick = async () => {
+    const txt = groups.map(([t, , rows]) => `== ${t} ==\n` + rows.map(([k, v]) => `${k}: ${v}`).join('\n')).join('\n\n');
+    try { await navigator.clipboard.writeText(txt); $('#sysCopied').textContent = 'Copied!'; }
+    catch (e) { $('#sysCopied').textContent = 'Copy failed. Your browser blocked clipboard access.'; }
+    setTimeout(() => { $('#sysCopied').textContent = ''; }, 2500);
+  };
+  return () => { alive = false; };
+}
+
+/* =====================================================================
+   PAGES + ROUTER
+   ===================================================================== */
+const PAGES = [
+  { id: 'keyboard', title: 'Keyboard', desc: 'Check every key, key combos and ghosting', render: renderKeyboard },
+  { id: 'mouse', title: 'Mouse', desc: 'Buttons, scroll wheel, double-click and polling rate', render: renderMouse },
+  { id: 'speakers', title: 'Speakers', desc: 'Left/right channels, test tones and a frequency sweep', render: renderSpeakers },
+  { id: 'gamepad', title: 'Gamepad', desc: 'Buttons, sticks, triggers, drift and vibration', render: renderGamepad },
+  { id: 'camera', title: 'Camera', desc: 'Live preview, resolution, frame rate and snapshots', render: renderCamera },
+  { id: 'microphone', title: 'Microphone', desc: 'Level meter. Record your voice and play it back', render: renderMic },
+  { id: 'sysinfo', title: 'System Info', desc: 'CPU, GPU, memory, display and OS details', render: renderSysinfo },
+];
+
+function renderHome(el) {
+  el.innerHTML = `
+    <div class="intro"><h2>What do you want to test?</h2><p class="muted" style="margin:0">Pick a device below. Everything runs in your browser, with no downloads.</p></div>
+    <div class="cards">${PAGES.map(p => `
+      <a class="card" href="#${p.id}">
+        ${testedSet.has(p.id) ? '<span class="badge">✓ Tested</span>' : ''}
+        <div class="icon">${ICONS[p.id]}</div>
+        <h3>${p.title}</h3><p>${p.desc}</p>
+      </a>`).join('')}</div>
+    ${testedSet.size ? '<p style="margin-top:18px"><button class="reset-link" id="clearTested">Clear "tested" marks</button></p>' : ''}`;
+  const c = $('#clearTested');
+  if (c) c.onclick = () => { testedSet.clear(); try { localStorage.removeItem(STORE); } catch (e) {} renderHome(el); };
+}
+
+let cleanup = null;
+const app = $('#app'), titleEl = $('#title'), backBtn = $('#back');
+backBtn.onclick = () => { location.hash = ''; };
+function route() {
+  if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+  const page = PAGES.find(p => p.id === location.hash.slice(1));
+  app.innerHTML = '';
+  window.scrollTo(0, 0);
+  if (!page) {
+    titleEl.textContent = 'Hardware Tester'; backBtn.hidden = true; document.title = 'Hardware Tester';
+    renderHome(app);
+    return;
+  }
+  backBtn.hidden = false;
+  titleEl.textContent = page.title + ' test';
+  document.title = page.title + ' test · Hardware Tester';
+  cleanup = page.render(app) || null;
+}
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+</body>
+</html>
