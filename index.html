@@ -13,14 +13,43 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Georgian","Sylfaen",Roboto,Ubuntu,sans-serif}
 a{color:var(--accent)}
-header{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,16,21,.92);backdrop-filter:blur(8px);z-index:10}
-header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
-.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8a5cff);display:grid;place-items:center;color:#fff;flex:none}
-.logo svg{width:18px;height:18px}
-main{max-width:1180px;margin:0 auto;padding:24px}
-footer{max-width:1180px;margin:0 auto;padding:8px 24px 32px;color:var(--muted);font-size:13px}
+.c-blue{color:var(--accent)}.c-green{color:var(--ok)}
+
+/* Header */
+header{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,16,21,.92);backdrop-filter:blur(8px);z-index:10}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;border-radius:10px;padding:4px 6px 4px 0}
+.brand:hover .logo{transform:scale(1.06)}
+.brand h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8a5cff);display:grid;place-items:center;color:#fff;flex:none;transition:transform .15s}
+.logo svg{width:19px;height:19px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.lang button{border:none;border-radius:0;padding:7px 12px;background:var(--panel2);font-weight:600;font-size:13px;color:var(--muted)}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button.on{background:var(--accent);color:#fff}
+
+/* Layout with ad column */
+.layout{max-width:1540px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+main{min-width:0}
+aside.ad{position:sticky;top:84px}
+.ad-label{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:6px;text-align:center}
+.ad-box{position:relative;width:300px;height:600px;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.ad-box a{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.ad-box a.show{opacity:1;pointer-events:auto}
+.ad-box img{width:100%;height:100%;object-fit:cover;display:block}
+.ad-ph{position:absolute;inset:10px;display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14px;padding:16px}
+.ad-ph b{display:block;font-size:20px;color:var(--text);margin-bottom:6px}
+.ad-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.ad-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer}
+.ad-dots i.on{background:var(--accent)}
+@media(max-width:1150px){
+  .layout{grid-template-columns:1fr}
+  aside.ad{position:static;justify-self:center}
+}
+footer{max-width:1540px;margin:0 auto;padding:0 24px 32px;color:var(--muted);font-size:13px}
+
+/* Controls */
 button,.btn,select{font:inherit;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,background .15s}
 button:hover:not(:disabled),.btn:hover,select:hover{border-color:var(--accent)}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -29,26 +58,26 @@ button.active{background:var(--accent-soft);border-color:var(--accent)}
 select{padding-right:10px;max-width:280px}
 input[type=range]{accent-color:var(--accent)}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
-.chk input{accent-color:var(--accent)}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .hint{color:var(--muted);margin:0 0 16px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h3{margin:0 0 12px;font-size:15px}
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
-.toolbar .spacer{flex:1}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .stat .label{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .stat .value{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-word}
 .msg{border-radius:12px;padding:12px 14px;margin-bottom:16px;background:rgba(255,179,71,.1);border:1px solid rgba(255,179,71,.4);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .msg.bad{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.45)}
-.page-title{display:flex;align-items:center;gap:12px;margin:0 0 6px}
-.page-title h2{margin:0;font-size:22px}
+.page-head{margin:0 0 14px}
+.page-head h2{margin:0;font-size:24px}
 
 /* Home */
 .intro{margin:4px 0 22px}
 .intro h2{margin:0 0 4px;font-size:26px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;text-decoration:none;color:inherit;display:block}
 .card:hover{transform:translateY(-2px);border-color:var(--accent);background:#191d25}
 .card .icon{width:50px;height:50px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
@@ -61,7 +90,7 @@ input[type=range]{accent-color:var(--accent)}
 /* Keyboard */
 .kb-scroll{overflow-x:auto;padding-bottom:6px}
 .kb{position:relative;width:100%;min-width:780px;aspect-ratio:23/6.5}
-.key{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:clamp(9px,1vw,13px);color:var(--muted);user-select:none;transition:background .06s,border-color .06s}
+.key{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:clamp(9px,.9vw,13px);color:var(--muted);user-select:none;transition:background .06s,border-color .06s}
 .key.tested{background:var(--ok-soft);border-color:rgba(53,201,138,.6);color:var(--text)}
 .key.down{background:var(--accent);border-color:var(--accent);color:#fff}
 .other-keys{font-size:13px;color:var(--muted)}
@@ -75,17 +104,16 @@ input[type=range]{accent-color:var(--accent)}
 .m-btn.tested{fill:rgba(53,201,138,.4)}
 .m-btn.down{fill:var(--accent)}
 .m-lbl{fill:var(--muted);font-size:11px}
-.mouse-area{position:relative;min-height:320px;border:2px dashed var(--line);border-radius:var(--radius);display:grid;place-items:center;text-align:center;user-select:none;cursor:crosshair;background:var(--panel)}
+.mouse-area{position:relative;min-height:320px;border:2px dashed var(--line);border-radius:var(--radius);display:grid;place-items:center;text-align:center;user-select:none;cursor:crosshair;background:var(--panel);padding:12px}
 .mouse-area .big{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums}
 .wheel-ind{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:34px;color:var(--accent);opacity:0;transition:opacity .25s}
 .wheel-ind.show{opacity:1;transition:none}
 
 /* Speakers */
 .spk-row{display:flex;gap:20px;justify-content:center;margin:8px 0 20px}
-.spk{width:150px;height:150px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--muted);transition:all .1s}
+.spk{width:150px;height:150px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--muted);transition:all .1s;text-align:center}
 .spk.on{border-color:var(--accent);color:#fff;background:var(--accent-soft);box-shadow:0 0 0 8px rgba(79,140,255,.12),0 0 40px rgba(79,140,255,.35)}
 .spk-section{margin-bottom:16px}
-.spk-section h3{margin:0 0 10px;font-size:15px}
 .freq{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
 .range-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .range-row input[type=range]{flex:1;min-width:180px}
@@ -94,7 +122,7 @@ input[type=range]{accent-color:var(--accent)}
 .gp{margin-bottom:16px}
 .gp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .gp-name{font-weight:650;font-size:16px}
-.gp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gp-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .gp-body{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
 @media(max-width:760px){.gp-body{grid-template-columns:1fr}}
 .sticks{display:flex;gap:20px;flex-wrap:wrap}
@@ -113,7 +141,7 @@ input[type=range]{accent-color:var(--accent)}
 .bar{flex:1;height:10px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent)}
 .trig span{width:42px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
-.gp-buttons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.gp-buttons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .gbtn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:7px 9px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px;color:var(--muted)}
 .gbtn.tested{background:var(--ok-soft);border-color:rgba(53,201,138,.55);color:var(--text)}
 .gbtn.down{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -123,49 +151,337 @@ input[type=range]{accent-color:var(--accent)}
 /* Camera */
 .video-wrap{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;display:grid;place-items:center}
 .video-wrap video{width:100%;height:100%;object-fit:contain;display:block}
-.video-wrap video.mirror{transform:scaleX(-1)}
+video.mirror{transform:scaleX(-1)}
 .placeholder{position:absolute;color:var(--muted)}
+.rec-badge{position:absolute;top:12px;left:12px;background:var(--bad);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:3px 9px;font-variant-numeric:tabular-nums;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.6}}
+.rec-panel{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.rec-panel h3{margin:0}
+.rec-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rec-prog{max-width:520px;flex:none;width:100%}
+.rec-prog i{background:var(--bad);transition:width .1s linear}
+.rec-out video{width:100%;max-width:520px;border-radius:12px;background:#000;display:block;margin-bottom:10px}
 .shots{display:flex;gap:10px;flex-wrap:wrap}
 .shots a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .shots img{display:block;height:90px}
 
 /* Microphone */
 .meter{position:relative;height:26px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-bottom:8px}
-.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ok) 0%,var(--ok) 65%,var(--warn) 85%,var(--bad) 100%);background-size:100% 100%;transition:width .05s linear}
+.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ok) 0%,var(--ok) 65%,var(--warn) 85%,var(--bad) 100%);transition:width .05s linear}
 .meter-peak{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0}
 .row-between{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #aWave{width:100%;height:140px;display:block;margin-top:10px;background:var(--panel2);border-radius:10px}
 .rec{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.rec-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .rec audio{width:100%;max-width:520px}
 button.recording{background:var(--bad);border-color:var(--bad);color:#fff}
 
 /* System info */
-.sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .sys-grid h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
 .sys-grid h3 svg{width:18px;height:18px;color:var(--accent)}
-.sys-row{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.sys-row{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 .sys-row:first-of-type{border-top:none}
 .sys-row .k{color:var(--muted)}
 .sys-row .v{word-break:break-word}
 .sys-row .n{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+@media(max-width:560px){
+  header{padding:10px 14px;gap:8px}
+  .brand h1{font-size:15px}
+  .layout{padding:16px}
+  #back .lbl-txt{display:none}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></div>
-  <h1 id="title">Hardware Tester</h1>
+  <a class="brand" href="#" id="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></div>
+    <h1 id="appTitle">Hardware Tester</h1>
+  </a>
   <span style="flex:1"></span>
-  <button id="back" hidden>← All tests</button>
+  <button id="back" hidden>←<span class="lbl-txt" id="backTxt"></span></button>
+  <div class="lang" id="langSel">
+    <button data-lang="ka">GE</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
+  </div>
 </header>
-<main id="app"></main>
-<footer>Everything runs locally in your browser. Nothing is recorded or uploaded.</footer>
+
+<div class="layout">
+  <main id="app"></main>
+  <aside class="ad" id="ad"></aside>
+</div>
+<footer id="footer"></footer>
+
+<script>
+/* =====================================================================
+   ADVERTISEMENT BANNER — edit this part to change your ads
+   ---------------------------------------------------------------------
+   1. Make your banner images 300 × 600 pixels (JPG, PNG, GIF or WebP).
+   2. Put them in a folder called "ads" next to this index.html file.
+   3. List them below. Each ad has an image, an optional link and a
+      short description. With more than one ad, they rotate automatically.
+   4. To show no ads at all, leave the list empty: items: []
+      (a "Your ad here" placeholder is shown instead).
+   You can also use a full web address for the image, for example
+   image: 'https://example.com/banner.jpg'
+   ===================================================================== */
+const ADS = {
+  rotateSeconds: 8,
+  items: [
+    // { image: 'ads/ad1.jpg', link: 'https://example.com', alt: 'My first ad' },
+    // { image: 'ads/ad2.png', link: 'https://example.com/shop', alt: 'My second ad' },
+  ],
+};
+</script>
 
 <script>
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =====================================================================
+   TRANSLATIONS  (ka = Georgian, en = English, ru = Russian)
+   ===================================================================== */
+const L = {
+en: {
+  appTitle: 'Hardware Tester', allTests: 'All tests',
+  footer: 'Everything runs locally in your browser. Nothing is uploaded anywhere.',
+  homeH: 'What do you want to test?', homeSub: 'Pick a device below. Everything runs in your browser, with no downloads.',
+  tested: '✓ Tested', clearTested: 'Clear "tested" marks', pageTitle: n => n + ' test',
+  reset: 'Reset', ad: 'Advertisement', adPh: '<b>Your ad here</b>300 × 600',
+  hz: 'Hz', khz: 'kHz', sec: 's', min: 'min', mb: 'MB', gb: 'GB', db: 'dB',
+  p_keyboard: 'Keyboard', d_keyboard: 'Check every key, key combos and ghosting',
+  p_mouse: 'Mouse', d_mouse: 'Buttons, scroll wheel, double-click and polling rate',
+  p_speakers: 'Speakers', d_speakers: 'Left/right channels, test tones and a frequency sweep',
+  p_gamepad: 'Gamepad', d_gamepad: 'Buttons, sticks, triggers, drift and vibration',
+  p_camera: 'Camera', d_camera: 'Live preview, video recording, resolution and frame rate',
+  p_microphone: 'Microphone', d_microphone: 'Level meter. Record your voice and play it back',
+  p_sysinfo: 'System Info', d_sysinfo: 'CPU, GPU, memory, display and OS details',
+  // keyboard
+  kbHint: 'Press every key. A key turns <b class="c-blue">blue</b> while held and <b class="c-green">green</b> once it\'s been tested. Hold several keys together to check for ghosting.',
+  lastKey: 'Last key', heldNow: 'Held now', maxHeld: 'Most held at once', keysTested: 'Keys tested', otherKeys: 'Other keys detected: ',
+  kbNote: m => `Some keys never reach the browser because the operating system handles them first: Fn, media keys, and sometimes Print Screen or the ${m} key. Browser shortcuts like Ctrl+W or Alt+F4 still work, so be careful.`,
+  // mouse
+  mouseHint: 'Click every button, scroll the wheel and move the mouse inside the box. On this page, right-click and the back/forward side buttons won\'t do their usual thing.',
+  pollTitle: 'Polling rate. Move the mouse quickly in circles here', peak: 'Peak', fwd: 'Fwd', bk: 'Back',
+  mBtns: ['Left clicks', 'Middle clicks', 'Right clicks', 'Back clicks', 'Forward clicks'],
+  dbl: 'Double-clicks', wUp: 'Wheel up', wDown: 'Wheel down', tilt: 'Tilt left / right',
+  chatter: n => `⚠ Detected <b>${n}</b> left-click${n > 1 ? 's' : ''} less than 60 ms apart. If you only clicked once each time, your left button may be "double-clicking" by itself (switch chatter).`,
+  // speakers
+  spkHint: 'Start with a low volume. The left and right circles light up to show which speaker should be playing.',
+  spkL: 'L', spkR: 'R', volume: 'Volume', wave: 'Wave', waves: ['Sine', 'Square', 'Triangle', 'Sawtooth'],
+  chTest: 'Channel test', left: '◀ Left', both: 'Both', right: 'Right ▶', alt: 'Alternate L / R',
+  testTone: 'Test tone', playTone: '▶ Play tone', stopTone: '■ Stop tone',
+  toneNote: 'Drag the slider from 20 Hz (deep bass) to 20 kHz (beyond most adults\' hearing).',
+  sweep: 'Frequency sweep', sweepBtn: '▶ Sweep 20 Hz → 20 kHz (15 s)', sweepNote: 'Listen for rattles, buzzing or points where the sound disappears.',
+  stopAll: '■ Stop all',
+  // gamepad
+  gpHint: '🎮 Connect a controller and <b>press any button</b>. Browsers only detect a gamepad after its first button press.',
+  gpNoApi: 'This browser does not support the Gamepad API.',
+  gpDrift: 'Stick drift: with the sticks untouched, both values should stay close to 0.00. Values above about 0.10 while untouched usually mean drift.',
+  gpMeta: (s, b, a, std) => `Slot ${s} · ${b} buttons · ${a} axes · ${std ? 'standard layout' : 'non-standard layout'}`,
+  rumbleLight: 'Light rumble', rumbleStrong: 'Strong rumble', noVib: 'Vibration not supported here',
+  lStick: 'Left stick', rStick: 'Right stick', button: 'Button', rawAxes: 'Raw axes: ',
+  gpStd: ['L-stick press', 'R-stick press', 'D-pad Up', 'D-pad Down', 'D-pad Left', 'D-pad Right', 'Home / PS', 'Touchpad'],
+  // media errors
+  errHttps: 'This only works on a secure page (an address starting with <b>https://</b>).',
+  errUnsupported: 'This browser doesn\'t support camera or microphone access.',
+  errFrame: 'This tester is embedded inside another site that blocks camera and microphone access. Open it in its own tab instead.',
+  errBlocked: 'Access was blocked. Click the camera or lock icon in the address bar, allow access, and try again.',
+  errNotFound: 'No device found. Check that it\'s plugged in and enabled.',
+  errBusy: 'The device seems to be in use by another app (Zoom, Teams, Discord…). Close it and try again.',
+  errOther: 'Couldn\'t start the device: ', openTab: 'Open in new tab ↗',
+  camN: 'Camera', micN: 'Microphone', noDevices: 'No devices found',
+  // camera
+  startCam: 'Start camera', stopCam: 'Stop camera', defCam: 'Default camera', mirror: 'Mirror', snapshot: '📸 Snapshot',
+  camOff: 'Camera is off', resolution: 'Resolution', frameRate: 'Frame rate', maxSup: 'Max supported', camera: 'Camera', unknown: 'Unknown',
+  dlClick: 'Click to download',
+  vRec: 'Video recording', vRecBtn: '● Record video', vStop: '■ Stop', length: 'Length', withAudio: 'Include sound (microphone)',
+  vHint: 'Start the camera, then record a short clip. You can watch it here and download it.',
+  vRecording: 'Recording…', vReady: 'Ready', vDownload: '⬇ Download video', vUnsup: 'Video recording is not supported in this browser.',
+  vNoMic: 'Microphone unavailable, so the video was recorded without sound.', vWithSound: 'with sound', vNoSound: 'no sound',
+  // mic
+  startMic: 'Start microphone', stopMic: 'Stop microphone', defMic: 'Default microphone',
+  ec: 'Echo cancellation', ns: 'Noise suppression', agc: 'Auto gain', level: 'Level', mono: 'mono', ch: 'ch',
+  recBtn: '● Record (up to 10 s)', recAgain: '● Record again (up to 10 s)', stopPlay: '■ Stop & play back',
+  micHint: 'Start the microphone, record a few words, and the recording will play back automatically.',
+  recUnsup: 'Recording is not supported in this browser.', recFail: 'Recording failed: ',
+  playing: 'Playing back your recording…', listenAgain: 'Use the player to listen again.', pressPlay: 'Press play to hear your recording.',
+  sayIt: 'Recording… say something!', monitor: 'Hear yourself live (use headphones to avoid feedback)', dlAudio: '⬇ Download recording',
+  // sysinfo
+  sysHint: 'This is what your browser is willing to share. For privacy, browsers hide some details such as the exact CPU model, and they cap the reported RAM.',
+  copyText: 'Copy as text', copied: 'Copied!', copyFail: 'Copy failed. Your browser blocked clipboard access.', detecting: 'Detecting your hardware…',
+  gCpu: 'Processor', gGpu: 'Graphics', gMem: 'Memory', gDisp: 'Display', gSys: 'System & browser', gBatt: 'Battery',
+  logical: 'Logical processors', threads: n => `${n} threads`, threadsNote: 'Usually physical cores × 2 on CPUs with Hyper-Threading / SMT',
+  notReported: 'Not reported', arch: 'Architecture', model: 'Model name', notAvail: 'Not available', cpuNote: 'Browsers don\'t expose the CPU model',
+  gpuCard: 'Graphics card', hiddenBy: 'Hidden by browser', vendor: 'Vendor', renderer: 'Renderer string', rawWebgl: 'Raw value reported by WebGL',
+  apis: 'Graphics APIs', maxTex: 'Max texture size', px: 'px', webglOff: 'WebGL is disabled or unsupported',
+  ram: 'RAM', atLeast: n => `At least ${n} GB`, about: n => `About ${n} GB`, ramNote: 'Browsers round this value and cap it (often at 8 GB)', ramNone: 'This browser doesn\'t share memory size',
+  screenRes: 'Screen resolution', scaling: (w, h, p) => `${w} × ${h} at ${p}% scaling`,
+  refresh: 'Refresh rate', refreshNote: 'Measured. May read lower if the browser throttles or battery saver is on',
+  colorDepth: 'Color depth', bits: n => `${n}-bit`, supported: 'Supported', notDetected: 'Not detected',
+  touch: 'Touch screen', yesTouch: n => `Yes (${n} touch points)`, no: 'No',
+  os: 'Operating system', browser: 'Browser', devModel: 'Device model', language: 'Language', tz: 'Time zone',
+  conn: 'Connection', connNote: 'Browser estimate, not a speed test', mbps: 'Mbps',
+  status: 'Status', charging: 'Charging', fullIn: m => ` (full in ~${m} min)`, onBatt: 'On battery', leftMin: m => ` (~${m} min left)`,
+},
+ka: {
+  appTitle: 'აპარატურის ტესტერი', allTests: 'ყველა ტესტი',
+  footer: 'ყველაფერი მუშაობს თქვენს ბრაუზერში. არაფერი იტვირთება ინტერნეტში.',
+  homeH: 'რისი შემოწმება გსურთ?', homeSub: 'აირჩიეთ მოწყობილობა ქვემოთ. ყველაფერი მუშაობს ბრაუზერში, გადმოწერის გარეშე.',
+  tested: '✓ შემოწმებულია', clearTested: '„შემოწმებულის" ნიშნების გასუფთავება', pageTitle: n => n + ' — ტესტი',
+  reset: 'განულება', ad: 'რეკლამა', adPh: '<b>თქვენი რეკლამა აქ</b>300 × 600',
+  hz: 'ჰც', khz: 'კჰც', sec: 'წმ', min: 'წთ', mb: 'მბ', gb: 'გბ', db: 'დბ',
+  p_keyboard: 'კლავიატურა', d_keyboard: 'შეამოწმეთ ყველა ღილაკი, კომბინაციები და გოსტინგი',
+  p_mouse: 'მაუსი', d_mouse: 'ღილაკები, ბორბალი, ორმაგი დაწკაპუნება და გამოკითხვის სიხშირე',
+  p_speakers: 'დინამიკები', d_speakers: 'მარცხენა/მარჯვენა არხები, სატესტო ტონები და სიხშირული სვიპი',
+  p_gamepad: 'გეიმპადი', d_gamepad: 'ღილაკები, სტიკები, ტრიგერები, დრიფტი და ვიბრაცია',
+  p_camera: 'კამერა', d_camera: 'პირდაპირი გამოსახულება, ვიდეოს ჩაწერა, გარჩევადობა და კადრების სიხშირე',
+  p_microphone: 'მიკროფონი', d_microphone: 'ხმის დონე. ჩაიწერეთ ხმა და მოუსმინეთ',
+  p_sysinfo: 'სისტემის ინფორმაცია', d_sysinfo: 'პროცესორი, ვიდეობარათი, მეხსიერება, ეკრანი და ოპერაციული სისტემა',
+  kbHint: 'დააჭირეთ ყველა ღილაკს. დაჭერისას ღილაკი <b class="c-blue">ლურჯდება</b>, შემოწმების შემდეგ კი <b class="c-green">მწვანდება</b>. გოსტინგის შესამოწმებლად ერთდროულად რამდენიმე ღილაკს დააჭირეთ.',
+  lastKey: 'ბოლო ღილაკი', heldNow: 'ახლა დაჭერილი', maxHeld: 'მაქს. ერთდროულად', keysTested: 'შემოწმებული ღილაკები', otherKeys: 'სხვა აღმოჩენილი ღილაკები: ',
+  kbNote: m => `ზოგიერთი ღილაკი ბრაუზერამდე ვერ აღწევს, რადგან მას ოპერაციული სისტემა ამუშავებს: Fn, მედია ღილაკები, ზოგჯერ Print Screen ან ${m}. ბრაუზერის კომბინაციები, მაგალითად Ctrl+W ან Alt+F4, მაინც მუშაობს — ფრთხილად იყავით.`,
+  mouseHint: 'დააჭირეთ ყველა ღილაკს, დაატრიალეთ ბორბალი და ამოძრავეთ მაუსი ჩარჩოში. ამ გვერდზე მარჯვენა ღილაკი და გვერდითი „უკან/წინ" ღილაკები ჩვეულ მოქმედებას არ შეასრულებს.',
+  pollTitle: 'გამოკითხვის სიხშირე. აქ სწრაფად ამოძრავეთ მაუსი წრეებად', peak: 'პიკი', fwd: 'წინ', bk: 'უკან',
+  mBtns: ['მარცხენა ღილაკი', 'შუა ღილაკი', 'მარჯვენა ღილაკი', 'ღილაკი „უკან"', 'ღილაკი „წინ"'],
+  dbl: 'ორმაგი დაწკაპუნება', wUp: 'ბორბალი ზემოთ', wDown: 'ბორბალი ქვემოთ', tilt: 'დახრა მარცხ. / მარჯვ.',
+  chatter: n => `⚠ აღმოჩენილია <b>${n}</b> მარცხენა დაწკაპუნება 60 მწ-ზე ნაკლები ინტერვალით. თუ ყოველ ჯერზე მხოლოდ ერთხელ დააწკაპუნეთ, შესაძლოა მარცხენა ღილაკი თავისით აკეთებს ორმაგ დაწკაპუნებას (კონტაქტის დეფექტი).`,
+  spkHint: 'დაიწყეთ დაბალი ხმით. მარცხენა და მარჯვენა წრეები გიჩვენებთ, რომელი დინამიკი უნდა ჟღერდეს.',
+  spkL: 'მარცხ.', spkR: 'მარჯვ.', volume: 'ხმა', wave: 'ტალღა', waves: ['სინუსი', 'კვადრატი', 'სამკუთხა', 'ხერხისებრი'],
+  chTest: 'არხების ტესტი', left: '◀ მარცხენა', both: 'ორივე', right: 'მარჯვენა ▶', alt: 'მონაცვლეობით მარცხ. / მარჯვ.',
+  testTone: 'სატესტო ტონი', playTone: '▶ ტონის ჩართვა', stopTone: '■ ტონის გამორთვა',
+  toneNote: 'გადაწიეთ სლაიდერი 20 ჰც-დან (ღრმა ბასი) 20 კჰც-მდე (ზრდასრულთა უმეტესობის სმენის მიღმა).',
+  sweep: 'სიხშირული სვიპი', sweepBtn: '▶ სვიპი 20 ჰც → 20 კჰც (15 წმ)', sweepNote: 'მოუსმინეთ, ხომ არ ისმის ჩხრიალი ან ზუზუნი და ხომ არ ქრება ხმა რომელიმე მომენტში.',
+  stopAll: '■ ყველაფრის გაჩერება',
+  gpHint: '🎮 შეაერთეთ კონტროლერი და <b>დააჭირეთ ნებისმიერ ღილაკს</b>. ბრაუზერი გეიმპადს მხოლოდ პირველი დაჭერის შემდეგ ხედავს.',
+  gpNoApi: 'ეს ბრაუზერი Gamepad API-ს არ უჭერს მხარს.',
+  gpDrift: 'სტიკის დრიფტი: როცა სტიკებს არ ეხებით, ორივე მნიშვნელობა 0.00-თან ახლოს უნდა იყოს. 0.10-ზე მეტი მნიშვნელობა, როგორც წესი, დრიფტზე მიუთითებს.',
+  gpMeta: (s, b, a, std) => `სლოტი ${s} · ${b} ღილაკი · ${a} ღერძი · ${std ? 'სტანდარტული განლაგება' : 'არასტანდარტული განლაგება'}`,
+  rumbleLight: 'სუსტი ვიბრაცია', rumbleStrong: 'ძლიერი ვიბრაცია', noVib: 'ვიბრაცია აქ არ არის მხარდაჭერილი',
+  lStick: 'მარცხენა სტიკი', rStick: 'მარჯვენა სტიკი', button: 'ღილაკი', rawAxes: 'ღერძები: ',
+  gpStd: ['მარცხ. სტიკზე დაჭერა', 'მარჯვ. სტიკზე დაჭერა', 'D-pad ზემოთ', 'D-pad ქვემოთ', 'D-pad მარცხნივ', 'D-pad მარჯვნივ', 'Home / PS', 'თაჩპადი'],
+  errHttps: 'ეს მუშაობს მხოლოდ დაცულ გვერდზე (მისამართი უნდა იწყებოდეს <b>https://</b>-ით).',
+  errUnsupported: 'ეს ბრაუზერი კამერასა და მიკროფონზე წვდომას არ უჭერს მხარს.',
+  errFrame: 'ტესტერი ჩაშენებულია სხვა საიტში, რომელიც კამერასა და მიკროფონზე წვდომას ბლოკავს. გახსენით ცალკე ჩანართში.',
+  errBlocked: 'წვდომა დაბლოკილია. დააწკაპუნეთ კამერის ან ბოქლომის ხატულაზე მისამართის ზოლში, დაუშვით წვდომა და სცადეთ თავიდან.',
+  errNotFound: 'მოწყობილობა ვერ მოიძებნა. შეამოწმეთ, შეერთებული და ჩართულია თუ არა.',
+  errBusy: 'მოწყობილობას, როგორც ჩანს, სხვა აპლიკაცია იყენებს (Zoom, Teams, Discord…). დახურეთ და სცადეთ თავიდან.',
+  errOther: 'მოწყობილობის ჩართვა ვერ მოხერხდა: ', openTab: 'ახალ ჩანართში გახსნა ↗',
+  camN: 'კამერა', micN: 'მიკროფონი', noDevices: 'მოწყობილობა ვერ მოიძებნა',
+  startCam: 'კამერის ჩართვა', stopCam: 'კამერის გამორთვა', defCam: 'ნაგულისხმევი კამერა', mirror: 'სარკე', snapshot: '📸 ფოტო',
+  camOff: 'კამერა გამორთულია', resolution: 'გარჩევადობა', frameRate: 'კადრების სიხშირე', maxSup: 'მაქს. მხარდაჭერილი', camera: 'კამერა', unknown: 'უცნობია',
+  dlClick: 'დააწკაპუნეთ გადმოსაწერად',
+  vRec: 'ვიდეოს ჩაწერა', vRecBtn: '● ვიდეოს ჩაწერა', vStop: '■ გაჩერება', length: 'ხანგრძლივობა', withAudio: 'ხმის ჩაწერა (მიკროფონი)',
+  vHint: 'ჩართეთ კამერა და ჩაწერეთ მოკლე ვიდეო. შეგიძლიათ აქვე ნახოთ და გადმოწეროთ.',
+  vRecording: 'მიმდინარეობს ჩაწერა…', vReady: 'მზადაა', vDownload: '⬇ ვიდეოს გადმოწერა', vUnsup: 'ამ ბრაუზერში ვიდეოს ჩაწერა არ არის მხარდაჭერილი.',
+  vNoMic: 'მიკროფონი მიუწვდომელია, ამიტომ ვიდეო ხმის გარეშე ჩაიწერა.', vWithSound: 'ხმით', vNoSound: 'ხმის გარეშე',
+  startMic: 'მიკროფონის ჩართვა', stopMic: 'მიკროფონის გამორთვა', defMic: 'ნაგულისხმევი მიკროფონი',
+  ec: 'ექოს ჩახშობა', ns: 'ხმაურის ჩახშობა', agc: 'ავტომატური გაძლიერება', level: 'დონე', mono: 'მონო', ch: 'არხი',
+  recBtn: '● ჩაწერა (მაქს. 10 წმ)', recAgain: '● თავიდან ჩაწერა (მაქს. 10 წმ)', stopPlay: '■ გაჩერება და მოსმენა',
+  micHint: 'ჩართეთ მიკროფონი, ჩაწერეთ რამდენიმე სიტყვა და ჩანაწერი ავტომატურად დაიკვრება.',
+  recUnsup: 'ამ ბრაუზერში ჩაწერა არ არის მხარდაჭერილი.', recFail: 'ჩაწერა ვერ მოხერხდა: ',
+  playing: 'ჩანაწერი იკვრება…', listenAgain: 'ხელახლა მოსასმენად გამოიყენეთ პლეერი.', pressPlay: 'ჩანაწერის მოსასმენად დააჭირეთ დაკვრას.',
+  sayIt: 'მიმდინარეობს ჩაწერა… თქვით რამე!', monitor: 'საკუთარი ხმის პირდაპირ მოსმენა (გამოიყენეთ ყურსასმენები, რომ არ წარმოიქმნას სტვენა)', dlAudio: '⬇ ჩანაწერის გადმოწერა',
+  sysHint: 'ეს არის ინფორმაცია, რომელსაც ბრაუზერი გასცემს. კონფიდენციალურობის მიზნით ბრაუზერები მალავენ ზოგ დეტალს, მაგალითად პროცესორის ზუსტ მოდელს, და ზღუდავენ ოპერატიული მეხსიერების ნაჩვენებ მოცულობას.',
+  copyText: 'ტექსტად კოპირება', copied: 'დაკოპირდა!', copyFail: 'კოპირება ვერ მოხერხდა — ბრაუზერმა ბუფერზე წვდომა დაბლოკა.', detecting: 'აპარატურის ამოცნობა…',
+  gCpu: 'პროცესორი', gGpu: 'გრაფიკა', gMem: 'მეხსიერება', gDisp: 'ეკრანი', gSys: 'სისტემა და ბრაუზერი', gBatt: 'ბატარეა',
+  logical: 'ლოგიკური პროცესორები', threads: n => `${n} ნაკადი`, threadsNote: 'Hyper-Threading / SMT-ის მქონე პროცესორებზე, როგორც წესი, ფიზიკური ბირთვები × 2',
+  notReported: 'არ არის მითითებული', arch: 'არქიტექტურა', model: 'მოდელი', notAvail: 'მიუწვდომელია', cpuNote: 'ბრაუზერები პროცესორის მოდელს არ აჩვენებენ',
+  gpuCard: 'ვიდეობარათი', hiddenBy: 'ბრაუზერმა დამალა', vendor: 'მწარმოებელი', renderer: 'რენდერერის სტრიქონი', rawWebgl: 'WebGL-ის მიერ მოწოდებული მნიშვნელობა',
+  apis: 'გრაფიკული API', maxTex: 'ტექსტურის მაქს. ზომა', px: 'პქს', webglOff: 'WebGL გამორთულია ან არ არის მხარდაჭერილი',
+  ram: 'ოპერატიული მეხსიერება', atLeast: n => `მინიმუმ ${n} გბ`, about: n => `დაახლოებით ${n} გბ`, ramNote: 'ბრაუზერები ამ მნიშვნელობას ამრგვალებენ და ზღუდავენ (ხშირად 8 გბ-ით)', ramNone: 'ეს ბრაუზერი მეხსიერების მოცულობას არ აჩვენებს',
+  screenRes: 'ეკრანის გარჩევადობა', scaling: (w, h, p) => `${w} × ${h}, მასშტაბი ${p}%`,
+  refresh: 'განახლების სიხშირე', refreshNote: 'გაზომილია. შეიძლება ნაკლები აჩვენოს, თუ ბრაუზერი ზღუდავს ან ჩართულია ენერგიის დაზოგვა',
+  colorDepth: 'ფერის სიღრმე', bits: n => `${n} ბიტი`, supported: 'მხარდაჭერილია', notDetected: 'ვერ მოიძებნა',
+  touch: 'სენსორული ეკრანი', yesTouch: n => `კი (${n} შეხების წერტილი)`, no: 'არა',
+  os: 'ოპერაციული სისტემა', browser: 'ბრაუზერი', devModel: 'მოწყობილობის მოდელი', language: 'ენა', tz: 'სასაათო სარტყელი',
+  conn: 'კავშირი', connNote: 'ბრაუზერის შეფასება და არა სიჩქარის ტესტი', mbps: 'მბ/წმ',
+  status: 'სტატუსი', charging: 'იტენება', fullIn: m => ` (სრულად ~${m} წთ-ში)`, onBatt: 'ბატარეაზე', leftMin: m => ` (დარჩა ~${m} წთ)`,
+},
+ru: {
+  appTitle: 'Тест оборудования', allTests: 'Все тесты',
+  footer: 'Всё работает локально в вашем браузере. Ничего никуда не загружается.',
+  homeH: 'Что вы хотите проверить?', homeSub: 'Выберите устройство ниже. Всё работает в браузере, ничего не нужно скачивать.',
+  tested: '✓ Проверено', clearTested: 'Сбросить отметки «Проверено»', pageTitle: n => 'Тест: ' + n,
+  reset: 'Сбросить', ad: 'Реклама', adPh: '<b>Здесь может быть ваша реклама</b>300 × 600',
+  hz: 'Гц', khz: 'кГц', sec: 'с', min: 'мин', mb: 'МБ', gb: 'ГБ', db: 'дБ',
+  p_keyboard: 'Клавиатура', d_keyboard: 'Проверка всех клавиш, сочетаний и гостинга',
+  p_mouse: 'Мышь', d_mouse: 'Кнопки, колесо, двойной клик и частота опроса',
+  p_speakers: 'Динамики', d_speakers: 'Левый/правый каналы, тестовые тоны и свип частот',
+  p_gamepad: 'Геймпад', d_gamepad: 'Кнопки, стики, курки, дрифт и вибрация',
+  p_camera: 'Камера', d_camera: 'Просмотр, запись видео, разрешение и частота кадров',
+  p_microphone: 'Микрофон', d_microphone: 'Уровень сигнала, запись голоса и воспроизведение',
+  p_sysinfo: 'Информация о системе', d_sysinfo: 'Процессор, видеокарта, память, экран и ОС',
+  kbHint: 'Нажмите каждую клавишу. Нажатая клавиша становится <b class="c-blue">синей</b>, а проверенная — <b class="c-green">зелёной</b>. Зажмите несколько клавиш одновременно, чтобы проверить гостинг.',
+  lastKey: 'Последняя клавиша', heldNow: 'Зажато сейчас', maxHeld: 'Максимум одновременно', keysTested: 'Проверено клавиш', otherKeys: 'Другие обнаруженные клавиши: ',
+  kbNote: m => `Некоторые клавиши не доходят до браузера, потому что их перехватывает система: Fn, мультимедийные клавиши, иногда Print Screen или ${m}. Сочетания браузера вроде Ctrl+W или Alt+F4 всё равно работают — будьте осторожны.`,
+  mouseHint: 'Нажмите все кнопки, покрутите колесо и подвигайте мышь внутри рамки. На этой странице правая кнопка и боковые кнопки «назад/вперёд» не выполняют обычных действий.',
+  pollTitle: 'Частота опроса. Быстро водите мышью кругами здесь', peak: 'Пик', fwd: 'Впер.', bk: 'Назад',
+  mBtns: ['Левая кнопка', 'Средняя кнопка', 'Правая кнопка', 'Кнопка «Назад»', 'Кнопка «Вперёд»'],
+  dbl: 'Двойные клики', wUp: 'Колесо вверх', wDown: 'Колесо вниз', tilt: 'Наклон влево / вправо',
+  chatter: n => `⚠ Обнаружено кликов левой кнопкой с интервалом менее 60 мс: <b>${n}</b>. Если вы каждый раз нажимали один раз, кнопка может сама делать двойной клик (дребезг контактов).`,
+  spkHint: 'Начните с низкой громкости. Левый и правый круги подсвечиваются, показывая, какой динамик должен звучать.',
+  spkL: 'Л', spkR: 'П', volume: 'Громкость', wave: 'Форма волны', waves: ['Синус', 'Меандр', 'Треугольник', 'Пила'],
+  chTest: 'Проверка каналов', left: '◀ Левый', both: 'Оба', right: 'Правый ▶', alt: 'Поочерёдно Л / П',
+  testTone: 'Тестовый тон', playTone: '▶ Включить тон', stopTone: '■ Выключить тон',
+  toneNote: 'Перемещайте ползунок от 20 Гц (глубокий бас) до 20 кГц (за пределами слуха большинства взрослых).',
+  sweep: 'Свип частот', sweepBtn: '▶ Свип 20 Гц → 20 кГц (15 с)', sweepNote: 'Прислушайтесь к дребезжанию, гудению или моментам, когда звук пропадает.',
+  stopAll: '■ Остановить всё',
+  gpHint: '🎮 Подключите контроллер и <b>нажмите любую кнопку</b>. Браузер обнаруживает геймпад только после первого нажатия.',
+  gpNoApi: 'Этот браузер не поддерживает Gamepad API.',
+  gpDrift: 'Дрифт стиков: когда стики не тронуты, оба значения должны быть близки к 0.00. Значения выше примерно 0.10 обычно означают дрифт.',
+  gpMeta: (s, b, a, std) => `Слот ${s} · кнопок: ${b} · осей: ${a} · ${std ? 'стандартная раскладка' : 'нестандартная раскладка'}`,
+  rumbleLight: 'Слабая вибрация', rumbleStrong: 'Сильная вибрация', noVib: 'Вибрация здесь не поддерживается',
+  lStick: 'Левый стик', rStick: 'Правый стик', button: 'Кнопка', rawAxes: 'Оси: ',
+  gpStd: ['Нажатие лев. стика', 'Нажатие прав. стика', 'D-pad вверх', 'D-pad вниз', 'D-pad влево', 'D-pad вправо', 'Home / PS', 'Тачпад'],
+  errHttps: 'Это работает только на защищённой странице (адрес должен начинаться с <b>https://</b>).',
+  errUnsupported: 'Этот браузер не поддерживает доступ к камере и микрофону.',
+  errFrame: 'Тестер встроен в другой сайт, который блокирует доступ к камере и микрофону. Откройте его в отдельной вкладке.',
+  errBlocked: 'Доступ заблокирован. Нажмите на значок камеры или замка в адресной строке, разрешите доступ и попробуйте снова.',
+  errNotFound: 'Устройство не найдено. Проверьте, что оно подключено и включено.',
+  errBusy: 'Похоже, устройство занято другим приложением (Zoom, Teams, Discord…). Закройте его и попробуйте снова.',
+  errOther: 'Не удалось запустить устройство: ', openTab: 'Открыть в новой вкладке ↗',
+  camN: 'Камера', micN: 'Микрофон', noDevices: 'Устройства не найдены',
+  startCam: 'Включить камеру', stopCam: 'Выключить камеру', defCam: 'Камера по умолчанию', mirror: 'Зеркало', snapshot: '📸 Снимок',
+  camOff: 'Камера выключена', resolution: 'Разрешение', frameRate: 'Частота кадров', maxSup: 'Макс. поддерживается', camera: 'Камера', unknown: 'Неизвестно',
+  dlClick: 'Нажмите, чтобы скачать',
+  vRec: 'Запись видео', vRecBtn: '● Записать видео', vStop: '■ Стоп', length: 'Длительность', withAudio: 'Записывать звук (микрофон)',
+  vHint: 'Включите камеру и запишите короткий ролик. Его можно посмотреть здесь и скачать.',
+  vRecording: 'Идёт запись…', vReady: 'Готово', vDownload: '⬇ Скачать видео', vUnsup: 'Этот браузер не поддерживает запись видео.',
+  vNoMic: 'Микрофон недоступен, поэтому видео записано без звука.', vWithSound: 'со звуком', vNoSound: 'без звука',
+  startMic: 'Включить микрофон', stopMic: 'Выключить микрофон', defMic: 'Микрофон по умолчанию',
+  ec: 'Эхоподавление', ns: 'Шумоподавление', agc: 'Автоусиление', level: 'Уровень', mono: 'моно', ch: 'кан.',
+  recBtn: '● Запись (до 10 с)', recAgain: '● Записать снова (до 10 с)', stopPlay: '■ Стоп и прослушать',
+  micHint: 'Включите микрофон, скажите несколько слов — запись воспроизведётся автоматически.',
+  recUnsup: 'Этот браузер не поддерживает запись.', recFail: 'Ошибка записи: ',
+  playing: 'Воспроизводится запись…', listenAgain: 'Чтобы прослушать снова, используйте плеер.', pressPlay: 'Нажмите воспроизведение, чтобы прослушать запись.',
+  sayIt: 'Идёт запись… скажите что-нибудь!', monitor: 'Слышать себя в реальном времени (используйте наушники, чтобы не было свиста)', dlAudio: '⬇ Скачать запись',
+  sysHint: 'Это то, что браузер готов сообщить. Ради приватности браузеры скрывают некоторые данные, например точную модель процессора, и ограничивают показываемый объём ОЗУ.',
+  copyText: 'Скопировать текстом', copied: 'Скопировано!', copyFail: 'Не удалось скопировать — браузер заблокировал доступ к буферу обмена.', detecting: 'Определяем оборудование…',
+  gCpu: 'Процессор', gGpu: 'Графика', gMem: 'Память', gDisp: 'Экран', gSys: 'Система и браузер', gBatt: 'Батарея',
+  logical: 'Логические процессоры', threads: n => `потоков: ${n}`, threadsNote: 'Обычно физические ядра × 2 у процессоров с Hyper-Threading / SMT',
+  notReported: 'Не сообщается', arch: 'Архитектура', model: 'Модель', notAvail: 'Недоступно', cpuNote: 'Браузеры не сообщают модель процессора',
+  gpuCard: 'Видеокарта', hiddenBy: 'Скрыто браузером', vendor: 'Производитель', renderer: 'Строка рендерера', rawWebgl: 'Исходное значение от WebGL',
+  apis: 'Графические API', maxTex: 'Макс. размер текстуры', px: 'пикс.', webglOff: 'WebGL отключён или не поддерживается',
+  ram: 'ОЗУ', atLeast: n => `Не менее ${n} ГБ`, about: n => `Около ${n} ГБ`, ramNote: 'Браузеры округляют это значение и ограничивают его (часто 8 ГБ)', ramNone: 'Этот браузер не сообщает объём памяти',
+  screenRes: 'Разрешение экрана', scaling: (w, h, p) => `${w} × ${h} при масштабе ${p}%`,
+  refresh: 'Частота обновления', refreshNote: 'Измерено. Может быть занижено, если браузер ограничивает частоту или включено энергосбережение',
+  colorDepth: 'Глубина цвета', bits: n => `${n} бит`, supported: 'Поддерживается', notDetected: 'Не обнаружено',
+  touch: 'Сенсорный экран', yesTouch: n => `Да (точек касания: ${n})`, no: 'Нет',
+  os: 'Операционная система', browser: 'Браузер', devModel: 'Модель устройства', language: 'Язык', tz: 'Часовой пояс',
+  conn: 'Соединение', connNote: 'Оценка браузера, а не тест скорости', mbps: 'Мбит/с',
+  status: 'Состояние', charging: 'Заряжается', fullIn: m => ` (полная через ~${m} мин)`, onBatt: 'От батареи', leftMin: m => ` (осталось ~${m} мин)`,
+},
+};
+const LANG_KEY = 'hwtester-lang';
+let lang = (() => {
+  try { const s = localStorage.getItem(LANG_KEY); if (s && L[s]) return s; } catch (e) {}
+  const n = (navigator.language || 'en').toLowerCase();
+  return n.startsWith('ka') ? 'ka' : n.startsWith('ru') ? 'ru' : 'en';
+})();
+const t = k => (L[lang][k] !== undefined ? L[lang][k] : L.en[k]);
 
 /* ---------- "tested" badges ---------- */
 const STORE = 'hwtester-tested';
@@ -196,27 +512,20 @@ const ICONS = {
 
 /* ---------- shared helpers ---------- */
 const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const fmtHz = f => f >= 1000 ? (f / 1000).toFixed(f >= 10000 ? 1 : 2) + ' ' + t('khz') : Math.round(f) + ' ' + t('hz');
+const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`; };
 
-function showMediaError(box, err, kind) {
+function showMediaError(box, err) {
   let text;
   const n = err && err.name;
-  if (!window.isSecureContext) {
-    text = `The ${kind} only works on a secure page (an address starting with <b>https://</b>).`;
-  } else if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    text = `This browser doesn't support ${kind} access.`;
-  } else if (n === 'NotAllowedError' || n === 'SecurityError') {
-    text = inFrame
-      ? `This tester is embedded inside another site, and that site blocks ${kind} access. Open it in its own tab instead.`
-      : `${kind[0].toUpperCase() + kind.slice(1)} access was blocked. Click the camera/lock icon in the address bar, allow access, and try again.`;
-  } else if (n === 'NotFoundError' || n === 'OverconstrainedError') {
-    text = `No ${kind} was found. Check that it's plugged in and enabled.`;
-  } else if (n === 'NotReadableError' || n === 'AbortError') {
-    text = `Your ${kind} seems to be in use by another app (Zoom, Teams, Discord…). Close it and try again.`;
-  } else {
-    text = `Couldn't start the ${kind}: ${esc(err && err.message || err)}`;
-  }
+  if (!window.isSecureContext) text = t('errHttps');
+  else if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) text = t('errUnsupported');
+  else if (n === 'NotAllowedError' || n === 'SecurityError') text = inFrame ? t('errFrame') : t('errBlocked');
+  else if (n === 'NotFoundError' || n === 'OverconstrainedError') text = t('errNotFound');
+  else if (n === 'NotReadableError' || n === 'AbortError') text = t('errBusy');
+  else text = t('errOther') + esc(err && err.message || err);
   box.className = 'msg bad';
-  box.innerHTML = `<span>${text}</span>` + (inFrame ? ` <a class="btn primary" href="${esc(location.href)}" target="_blank" rel="noopener">Open in new tab ↗</a>` : '');
+  box.innerHTML = `<span>${text}</span>` + (inFrame ? ` <a class="btn primary" href="${esc(location.href)}" target="_blank" rel="noopener">${t('openTab')}</a>` : '');
   box.hidden = false;
 }
 
@@ -224,8 +533,8 @@ async function fillDevices(select, kind, currentId) {
   try {
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === kind);
     const keep = select.value;
-    select.innerHTML = devs.map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || (kind === 'videoinput' ? 'Camera ' : 'Microphone ') + (i + 1))}</option>`).join('')
-      || `<option value="">No devices found</option>`;
+    select.innerHTML = devs.map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || (kind === 'videoinput' ? t('camN') : t('micN')) + ' ' + (i + 1))}</option>`).join('')
+      || `<option value="">${t('noDevices')}</option>`;
     const want = currentId || keep;
     if (want && devs.some(d => d.deviceId === want)) select.value = want;
   } catch (e) {}
@@ -259,19 +568,19 @@ function renderKeyboard(el) {
 
   const W = 23, H = 6.5;
   el.innerHTML = `
-    <p class="hint">Press every key. A key turns <b style="color:var(--accent)">blue</b> while held and <b style="color:var(--ok)">green</b> once it's been tested. Hold several keys together to check for ghosting.</p>
+    <p class="hint">${t('kbHint')}</p>
     <div class="panel"><div class="kb-scroll"><div class="kb" id="kb">${K.map(k =>
       `<div class="key" data-code="${k.code}" style="left:${k.x / W * 100}%;top:${k.y / H * 100}%;width:calc(${k.w / W * 100}% - 4px);height:calc(${k.h / H * 100}% - 4px)">${esc(k.label)}</div>`).join('')}</div></div></div>
     <div class="stats">
-      <div class="stat"><div class="label">Last key</div><div class="value" id="kLast">—</div></div>
+      <div class="stat"><div class="label">${t('lastKey')}</div><div class="value" id="kLast">—</div></div>
       <div class="stat"><div class="label">event.code</div><div class="value" id="kCode">—</div></div>
       <div class="stat"><div class="label">keyCode</div><div class="value" id="kNum">—</div></div>
-      <div class="stat"><div class="label">Held now</div><div class="value" id="kHeld">0</div></div>
-      <div class="stat"><div class="label">Most held at once</div><div class="value" id="kMax">0</div></div>
-      <div class="stat"><div class="label">Keys tested</div><div class="value" id="kCount">0 / ${K.length}</div></div>
+      <div class="stat"><div class="label">${t('heldNow')}</div><div class="value" id="kHeld">0</div></div>
+      <div class="stat"><div class="label">${t('maxHeld')}</div><div class="value" id="kMax">0</div></div>
+      <div class="stat"><div class="label">${t('keysTested')}</div><div class="value" id="kCount">0 / ${K.length}</div></div>
     </div>
-    <div class="toolbar"><button id="kReset">Reset</button><span class="other-keys" id="kOther"></span></div>
-    <p class="hint small">Some keys never reach the browser because the operating system handles them first: Fn, media keys, and sometimes Print Screen or the ${META} key. Browser shortcuts like Ctrl+W or Alt+F4 still work, so be careful.</p>`;
+    <div class="toolbar"><button id="kReset">${t('reset')}</button><span class="other-keys" id="kOther"></span></div>
+    <p class="hint small">${t('kbNote')(META)}</p>`;
 
   const map = new Map([...el.querySelectorAll('.key')].map(k => [k.dataset.code, k]));
   const held = new Set(), done = new Set(), other = new Set();
@@ -280,7 +589,7 @@ function renderKeyboard(el) {
     $('#kHeld').textContent = held.size;
     $('#kMax').textContent = maxHeld;
     $('#kCount').textContent = `${done.size} / ${K.length}`;
-    $('#kOther').textContent = other.size ? 'Other keys detected: ' + [...other].join(', ') : '';
+    $('#kOther').textContent = other.size ? t('otherKeys') + [...other].join(', ') : '';
   };
   const test = code => {
     const k = map.get(code);
@@ -307,6 +616,7 @@ function renderKeyboard(el) {
       const k = map.get(code);
       if (k) { k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 150); }
       $('#kLast').textContent = e.key || code; $('#kCode').textContent = code; $('#kNum').textContent = e.keyCode;
+      markTested('keyboard');
     }
     held.delete(code);
     map.get(code)?.classList.remove('down');
@@ -335,7 +645,7 @@ function renderKeyboard(el) {
    ===================================================================== */
 function renderMouse(el) {
   el.innerHTML = `
-    <p class="hint">Click every button, scroll the wheel and move the mouse inside the box. On this page, right-click and the back/forward side buttons won't do their usual thing.</p>
+    <p class="hint">${t('mouseHint')}</p>
     <div class="mouse-grid">
       <div class="panel">
         <svg class="mouse-svg" viewBox="0 0 200 290">
@@ -345,30 +655,29 @@ function renderMouse(el) {
           <rect id="mb1" class="m-btn" x="91" y="46" width="18" height="46" rx="9"/>
           <rect id="mb4" class="m-btn" x="30" y="140" width="12" height="34" rx="5"/>
           <rect id="mb3" class="m-btn" x="30" y="180" width="12" height="34" rx="5"/>
-          <text class="m-lbl" x="25" y="161" text-anchor="end">Fwd</text>
-          <text class="m-lbl" x="25" y="201" text-anchor="end">Back</text>
+          <text class="m-lbl" x="25" y="161" text-anchor="end">${esc(t('fwd'))}</text>
+          <text class="m-lbl" x="25" y="201" text-anchor="end">${esc(t('bk'))}</text>
         </svg>
       </div>
       <div class="mouse-area" id="mArea">
-        <div><div class="big" id="mPoll">— Hz</div><div class="muted small">Polling rate. Move the mouse quickly in circles here</div><div class="muted small" id="mPeak"></div><div class="muted small" id="mPos"></div></div>
+        <div><div class="big" id="mPoll">— ${t('hz')}</div><div class="muted small">${t('pollTitle')}</div><div class="muted small" id="mPeak"></div><div class="muted small" id="mPos"></div></div>
         <div class="wheel-ind" id="mWheel"></div>
       </div>
     </div>
     <div class="stats" id="mStats"></div>
     <div class="msg" id="mChatter" hidden></div>
-    <div class="toolbar"><button id="mReset">Reset</button></div>`;
+    <div class="toolbar"><button id="mReset">${t('reset')}</button></div>`;
 
   const area = $('#mArea');
-  const NAMES = ['Left', 'Middle', 'Right', 'Back', 'Forward'];
   let c;
   const reset = () => { c = { b: [0, 0, 0, 0, 0], dbl: 0, up: 0, down: 0, tl: 0, tr: 0, chatter: 0 }; };
   reset();
   const upd = () => {
-    const s = [...NAMES.map((n, i) => [n + ' clicks', c.b[i]]), ['Double-clicks', c.dbl], ['Wheel up', c.up], ['Wheel down', c.down], ['Tilt left / right', c.tl + ' / ' + c.tr]];
-    $('#mStats').innerHTML = s.map(([l, v]) => `<div class="stat"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
+    const s = [...t('mBtns').map((n, i) => [n, c.b[i]]), [t('dbl'), c.dbl], [t('wUp'), c.up], [t('wDown'), c.down], [t('tilt'), c.tl + ' / ' + c.tr]];
+    $('#mStats').innerHTML = s.map(([l, v]) => `<div class="stat"><div class="label">${esc(l)}</div><div class="value">${v}</div></div>`).join('');
     const ch = $('#mChatter');
     ch.hidden = !c.chatter;
-    ch.innerHTML = `⚠ Detected <b>${c.chatter}</b> left-click${c.chatter > 1 ? 's' : ''} less than 60 ms apart. If you only clicked once each time, your left button may be "double-clicking" by itself (switch chatter).`;
+    ch.innerHTML = t('chatter')(c.chatter);
   };
   upd();
 
@@ -406,7 +715,6 @@ function renderMouse(el) {
     upd();
   };
 
-  // Polling rate
   const raw = 'onpointerrawupdate' in window;
   const evName = raw ? 'pointerrawupdate' : 'pointermove';
   let cnt = 0, peak = 0;
@@ -418,13 +726,13 @@ function renderMouse(el) {
   const iv = setInterval(() => {
     const rate = cnt * 2; cnt = 0;
     if (rate > 0) {
-      $('#mPoll').textContent = rate + ' Hz';
-      if (rate > peak) { peak = rate; $('#mPeak').textContent = 'Peak: ' + peak + ' Hz'; }
-    } else $('#mPoll').textContent = (peak ? '0' : '—') + ' Hz';
+      $('#mPoll').textContent = rate + ' ' + t('hz');
+      if (rate > peak) { peak = rate; $('#mPeak').textContent = t('peak') + ': ' + peak + ' ' + t('hz'); }
+    } else $('#mPoll').textContent = (peak ? '0' : '—') + ' ' + t('hz');
   }, 500);
 
   $('#mReset').onclick = () => {
-    reset(); peak = 0; $('#mPeak').textContent = ''; $('#mPoll').textContent = '— Hz';
+    reset(); peak = 0; $('#mPeak').textContent = ''; $('#mPoll').textContent = '— ' + t('hz');
     el.querySelectorAll('.m-btn').forEach(b => b.classList.remove('tested'));
     upd();
   };
@@ -450,37 +758,38 @@ function renderMouse(el) {
    SPEAKERS
    ===================================================================== */
 function renderSpeakers(el) {
+  const waves = ['sine', 'square', 'triangle', 'sawtooth'];
   el.innerHTML = `
-    <p class="hint">Start with a low volume. The left and right circles light up to show which speaker should be playing.</p>
-    <div class="spk-row"><div class="spk" id="sL">L</div><div class="spk" id="sR">R</div></div>
+    <p class="hint">${t('spkHint')}</p>
+    <div class="spk-row"><div class="spk" id="sL">${esc(t('spkL'))}</div><div class="spk" id="sR">${esc(t('spkR'))}</div></div>
     <div class="panel spk-section">
       <div class="range-row">
-        <span>Volume</span><input type="range" id="sVol" min="0" max="100" value="30"><span id="sVolV" style="width:42px">30%</span>
-        <span>Wave</span><select id="sWave"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option></select>
+        <span>${t('volume')}</span><input type="range" id="sVol" min="0" max="100" value="30"><span id="sVolV" style="width:42px">30%</span>
+        <span>${t('wave')}</span><select id="sWave">${waves.map((w, i) => `<option value="${w}">${esc(t('waves')[i])}</option>`).join('')}</select>
       </div>
     </div>
     <div class="panel spk-section">
-      <h3>Channel test</h3>
+      <h3>${t('chTest')}</h3>
       <div class="toolbar" style="margin:0">
-        <button data-pan="-1">◀ Left</button><button data-pan="0">Both</button><button data-pan="1">Right ▶</button>
-        <button id="sAlt">Alternate L / R</button>
+        <button data-pan="-1">${t('left')}</button><button data-pan="0">${t('both')}</button><button data-pan="1">${t('right')}</button>
+        <button id="sAlt">${t('alt')}</button>
       </div>
     </div>
     <div class="panel spk-section">
-      <h3>Test tone</h3>
+      <h3>${t('testTone')}</h3>
       <div class="range-row">
-        <div class="freq" id="sFreq" style="min-width:150px">440 Hz</div>
+        <div class="freq" id="sFreq" style="min-width:160px">${fmtHz(440)}</div>
         <input type="range" id="sFreqR" min="0" max="1000" value="${Math.round(Math.log(440 / 20) / Math.log(1000) * 1000)}">
-        <button id="sTone" class="primary">▶ Play tone</button>
+        <button id="sTone" class="primary">${t('playTone')}</button>
       </div>
-      <p class="muted small" style="margin:8px 0 0">Drag the slider from 20 Hz (deep bass) to 20 kHz (beyond most adults' hearing).</p>
+      <p class="muted small" style="margin:8px 0 0">${t('toneNote')}</p>
     </div>
     <div class="panel spk-section">
-      <h3>Frequency sweep</h3>
-      <div class="range-row"><div class="freq" id="sSweepV" style="min-width:150px">20 Hz</div><button id="sSweep">▶ Sweep 20 Hz → 20 kHz (15 s)</button></div>
-      <p class="muted small" style="margin:8px 0 0">Listen for rattles, buzzing or points where the sound disappears.</p>
+      <h3>${t('sweep')}</h3>
+      <div class="range-row"><div class="freq" id="sSweepV" style="min-width:160px">${fmtHz(20)}</div><button id="sSweep">${t('sweepBtn')}</button></div>
+      <p class="muted small" style="margin:8px 0 0">${t('sweepNote')}</p>
     </div>
-    <button id="sStop">■ Stop all</button>`;
+    <button id="sStop">${t('stopAll')}</button>`;
 
   let ctx = null, master = null, voices = [], timers = [], raf = 0;
   const vol = () => Math.pow($('#sVol').value / 100, 2);
@@ -513,7 +822,7 @@ function renderSpeakers(el) {
     timers.forEach(clearTimeout); timers = [];
     cancelAnimationFrame(raf);
     lights(null);
-    $('#sTone').textContent = '▶ Play tone';
+    $('#sTone').textContent = t('playTone');
     $('#sSweep').classList.remove('active');
   };
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -532,16 +841,15 @@ function renderSpeakers(el) {
     }, i * 800));
   };
   const sliderFreq = () => Math.round(20 * Math.pow(1000, $('#sFreqR').value / 1000));
-  const fmt = f => f >= 1000 ? (f / 1000).toFixed(f >= 10000 ? 1 : 2) + ' kHz' : Math.round(f) + ' Hz';
   $('#sFreqR').oninput = () => {
-    const f = sliderFreq(); $('#sFreq').textContent = fmt(f);
+    const f = sliderFreq(); $('#sFreq').textContent = fmtHz(f);
     if (toneV) toneV.o.frequency.setTargetAtTime(f, ctx.currentTime, 0.02);
   };
   $('#sTone').onclick = () => {
     if (toneV) { stopAll(); return; }
     stopAll(); markTested('speakers');
     toneV = voice(sliderFreq(), 0);
-    $('#sTone').textContent = '■ Stop tone';
+    $('#sTone').textContent = t('stopTone');
   };
   $('#sSweep').onclick = () => {
     stopAll(); markTested('speakers');
@@ -551,7 +859,7 @@ function renderSpeakers(el) {
     $('#sSweep').classList.add('active');
     const tick = () => {
       const p = Math.min(1, (ctx.currentTime - t0) / D);
-      $('#sSweepV').textContent = fmt(20 * Math.pow(1000, p));
+      $('#sSweepV').textContent = fmtHz(20 * Math.pow(1000, p));
       if (p < 1) raf = requestAnimationFrame(tick); else stopAll();
     };
     tick();
@@ -569,14 +877,14 @@ function renderSpeakers(el) {
    GAMEPAD
    ===================================================================== */
 function renderGamepad(el) {
-  const STD = ['A / ✕', 'B / ○', 'X / □', 'Y / △', 'LB / L1', 'RB / R1', 'LT / L2', 'RT / R2', 'Back / Share', 'Start / Options', 'L-stick press', 'R-stick press', 'D-pad Up', 'D-pad Down', 'D-pad Left', 'D-pad Right', 'Home / PS', 'Touchpad'];
+  const STD = ['A / ✕', 'B / ○', 'X / □', 'Y / △', 'LB / L1', 'RB / R1', 'LT / L2', 'RT / R2', 'Back / Share', 'Start / Options', ...t('gpStd')];
   el.innerHTML = `
-    <div class="msg" id="gpHint"><span>🎮 Connect a controller and <b>press any button</b>. Browsers only detect a gamepad after its first button press.</span></div>
+    <div class="msg" id="gpHint"><span>${t('gpHint')}</span></div>
     <div id="gpList"></div>
-    <p class="hint small">Stick drift: with the sticks untouched, both values should stay close to 0.00. Values above about 0.10 while untouched usually mean drift.</p>`;
+    <p class="hint small">${t('gpDrift')}</p>`;
   if (!navigator.getGamepads) {
     $('#gpHint').className = 'msg bad';
-    $('#gpHint').innerHTML = 'This browser does not support the Gamepad API.';
+    $('#gpHint').innerHTML = t('gpNoApi');
     return;
   }
   const panels = new Map();
@@ -588,33 +896,33 @@ function renderGamepad(el) {
     const name = gp.id.replace(/\(.*?Vendor.*?\)/i, '').trim() || gp.id;
     d.innerHTML = `
       <div class="gp-head">
-        <div><div class="gp-name">${esc(name)}</div><div class="muted small">Slot ${gp.index + 1} · ${gp.buttons.length} buttons · ${gp.axes.length} axes · ${std ? 'standard layout' : 'non-standard layout'}</div></div>
-        <div class="gp-actions"><button data-r="0.3,0">Light rumble</button><button data-r="1,1">Strong rumble</button></div>
+        <div><div class="gp-name">${esc(name)}</div><div class="muted small">${esc(t('gpMeta')(gp.index + 1, gp.buttons.length, gp.axes.length, std))}</div></div>
+        <div class="gp-actions"><button data-r="0.3,0">${t('rumbleLight')}</button><button data-r="1,1">${t('rumbleStrong')}</button></div>
       </div>
       <div class="gp-body">
         <div class="sticks">
-          <div class="stick-wrap"><div class="stick" data-s="0"><div class="dz"></div><div class="dot"></div></div><div class="lbl">Left stick</div><div class="small s-val">0.00, 0.00</div></div>
-          <div class="stick-wrap"><div class="stick" data-s="1"><div class="dz"></div><div class="dot"></div></div><div class="lbl">Right stick</div><div class="small s-val">0.00, 0.00</div></div>
+          <div class="stick-wrap"><div class="stick"><div class="dz"></div><div class="dot"></div></div><div class="lbl">${t('lStick')}</div><div class="small s-val">0.00, 0.00</div></div>
+          <div class="stick-wrap"><div class="stick"><div class="dz"></div><div class="dot"></div></div><div class="lbl">${t('rStick')}</div><div class="small s-val">0.00, 0.00</div></div>
         </div>
         <div>
           ${std ? `<div class="trigs">
             <div class="trig"><span class="lbl">LT</span><div class="bar"><i data-t="6"></i></div><span data-tv="6">0%</span></div>
             <div class="trig"><span class="lbl">RT</span><div class="bar"><i data-t="7"></i></div><span data-tv="7">0%</span></div>
           </div>` : ''}
-          <div class="gp-buttons">${gp.buttons.map((b, i) => `<div class="gbtn" data-b="${i}"><span>${std && STD[i] ? STD[i] : 'Button ' + i}</span><b></b></div>`).join('')}</div>
+          <div class="gp-buttons">${gp.buttons.map((b, i) => `<div class="gbtn"><span>${esc(std && STD[i] ? STD[i] : t('button') + ' ' + i)}</span><b></b></div>`).join('')}</div>
         </div>
       </div>
       <div class="small muted axes"></div>`;
     const act = gp.vibrationActuator;
     d.querySelectorAll('[data-r]').forEach(b => {
-      if (!act) { b.disabled = true; b.title = 'Vibration is not supported by this controller or browser'; return; }
+      if (!act) { b.disabled = true; return; }
       b.onclick = () => {
         const [s, w] = b.dataset.r.split(',').map(Number);
         const live = navigator.getGamepads()[gp.index];
         live?.vibrationActuator?.playEffect('dual-rumble', { startDelay: 0, duration: 700, strongMagnitude: s, weakMagnitude: Math.max(w, 0.5) }).catch(() => {});
       };
     });
-    if (!act) d.querySelector('.gp-actions').insertAdjacentHTML('beforeend', '<span class="muted small">Vibration not supported here</span>');
+    if (!act) d.querySelector('.gp-actions').insertAdjacentHTML('beforeend', `<span class="muted small">${t('noVib')}</span>`);
     $('#gpList').appendChild(d);
     return { el: d, id: gp.id, btns: [...d.querySelectorAll('.gbtn')], sticks: [...d.querySelectorAll('.stick')], vals: [...d.querySelectorAll('.s-val')], axes: d.querySelector('.axes') };
   };
@@ -644,7 +952,7 @@ function renderGamepad(el) {
         s.classList.toggle('pressed', !!(gp.buttons[10 + k] && gp.buttons[10 + k].pressed));
         p.vals[k].textContent = `${x.toFixed(2)}, ${y.toFixed(2)}`;
       });
-      p.axes.textContent = 'Raw axes: ' + gp.axes.map((a, i) => `${i}: ${a.toFixed(3)}`).join('   ');
+      p.axes.textContent = t('rawAxes') + gp.axes.map((a, i) => `${i}: ${a.toFixed(3)}`).join('   ');
     }
     for (const [i, p] of panels) if (!seen.has(i)) { p.el.remove(); panels.delete(i); }
     raf = requestAnimationFrame(loop);
@@ -654,36 +962,130 @@ function renderGamepad(el) {
 }
 
 /* =====================================================================
-   CAMERA
+   CAMERA (+ video recording)
    ===================================================================== */
 function renderCamera(el) {
   el.innerHTML = `
     <div class="toolbar">
-      <button class="primary" id="cStart">Start camera</button>
-      <select id="cDev"><option value="">Default camera</option></select>
+      <button class="primary" id="cStart">${t('startCam')}</button>
+      <select id="cDev"><option value="">${t('defCam')}</option></select>
       <select id="cRes"><option value="640x480">480p</option><option value="1280x720" selected>720p</option><option value="1920x1080">1080p</option><option value="3840x2160">4K</option></select>
-      <label class="chk"><input type="checkbox" id="cMirror" checked> Mirror</label>
-      <button id="cSnap" disabled>📸 Snapshot</button>
+      <label class="chk"><input type="checkbox" id="cMirror" checked> ${t('mirror')}</label>
+      <button id="cSnap" disabled>${t('snapshot')}</button>
     </div>
     <div class="msg" id="cMsg" hidden></div>
-    <div class="video-wrap"><video id="cVid" class="mirror" autoplay playsinline muted></video><div class="placeholder" id="cPh">Camera is off</div></div>
+    <div class="video-wrap">
+      <video id="cVid" class="mirror" autoplay playsinline muted></video>
+      <div class="placeholder" id="cPh">${t('camOff')}</div>
+      <div class="rec-badge" id="cBadge" hidden>● REC 0.0</div>
+    </div>
+
+    <div class="panel rec-panel">
+      <h3>${t('vRec')}</h3>
+      <div class="rec-row">
+        <button id="cRec" disabled>${t('vRecBtn')}</button>
+        <label class="chk">${t('length')}
+          <select id="cLen">${[5, 10, 15, 30].map(s => `<option value="${s}"${s === 10 ? ' selected' : ''}>${s} ${t('sec')}</option>`).join('')}</select>
+        </label>
+        <label class="chk"><input type="checkbox" id="cAudio"> ${t('withAudio')}</label>
+      </div>
+      <div class="bar rec-prog" id="cProgWrap" hidden><i id="cProg"></i></div>
+      <div class="muted small" id="cRecHint">${t('vHint')}</div>
+      <div class="rec-out" id="cOut" hidden>
+        <video id="cRecVid" controls playsinline></video>
+        <div class="rec-row"><a class="btn primary" id="cDl">${t('vDownload')}</a><span class="muted small" id="cInfo"></span></div>
+      </div>
+    </div>
+
     <div class="stats">
-      <div class="stat"><div class="label">Resolution</div><div class="value" id="cR">—</div></div>
-      <div class="stat"><div class="label">Frame rate</div><div class="value" id="cF">—</div></div>
-      <div class="stat"><div class="label">Max supported</div><div class="value" id="cMax">—</div></div>
-      <div class="stat"><div class="label">Camera</div><div class="value" id="cN" style="font-size:14px">—</div></div>
+      <div class="stat"><div class="label">${t('resolution')}</div><div class="value" id="cR">—</div></div>
+      <div class="stat"><div class="label">${t('frameRate')}</div><div class="value" id="cF">—</div></div>
+      <div class="stat"><div class="label">${t('maxSup')}</div><div class="value" id="cMax">—</div></div>
+      <div class="stat"><div class="label">${t('camera')}</div><div class="value" id="cN" style="font-size:14px">—</div></div>
     </div>
     <div class="shots" id="cShots"></div>`;
   const vid = $('#cVid');
   let stream = null, fpsId = 0, frames = 0, fpsIv = 0, alive = true;
+  let rec = null, recMic = null, recIv = 0, recUrl = null;
   const urls = [];
+  if (!window.MediaRecorder) { $('#cRecHint').textContent = t('vUnsup'); }
+
+  /* --- video recording --- */
+  const pickMime = withAudio => {
+    const list = withAudio
+      ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+      : ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    return list.find(m => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || '';
+  };
+  const stopRec = () => { if (rec && rec.state !== 'inactive') rec.stop(); };
+  const recUI = on => {
+    $('#cRec').textContent = on ? t('vStop') : t('vRecBtn');
+    $('#cRec').classList.toggle('recording', on);
+    $('#cBadge').hidden = !on; $('#cProgWrap').hidden = !on;
+    $('#cLen').disabled = on; $('#cAudio').disabled = on;
+  };
+  const startRec = async () => {
+    if (!stream || !window.MediaRecorder) return;
+    const tracks = [...stream.getVideoTracks()];
+    let noMic = false;
+    if ($('#cAudio').checked) {
+      try {
+        recMic = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        tracks.push(...recMic.getAudioTracks());
+      } catch (e) { noMic = true; recMic = null; }
+    }
+    if (!stream || !alive) { if (recMic) recMic.getTracks().forEach(x => x.stop()); return; }
+    const hasAudio = tracks.some(x => x.kind === 'audio');
+    const mime = pickMime(hasAudio);
+    const chunks = [];
+    try {
+      rec = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : {});
+    } catch (e) {
+      $('#cRecHint').textContent = t('recFail') + e.message;
+      if (recMic) recMic.getTracks().forEach(x => x.stop());
+      return;
+    }
+    const D = +$('#cLen').value;
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      clearInterval(recIv);
+      if (recMic) { recMic.getTracks().forEach(x => x.stop()); recMic = null; }
+      recUI(false);
+      if (!alive || !chunks.length) return;
+      const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+      const blob = new Blob(chunks, { type });
+      const ext = /mp4/.test(type) ? 'mp4' : 'webm';
+      if (recUrl) URL.revokeObjectURL(recUrl);
+      recUrl = URL.createObjectURL(blob);
+      const v = $('#cRecVid'); v.src = recUrl;
+      const a = $('#cDl'); a.href = recUrl; a.download = `video-test_${stamp()}.${ext}`;
+      $('#cOut').hidden = false;
+      $('#cInfo').textContent = `${t('vReady')} · ${(blob.size / 1048576).toFixed(1)} ${t('mb')} · ${ext.toUpperCase()} · ${hasAudio ? t('vWithSound') : t('vNoSound')}`;
+      $('#cRecHint').textContent = noMic ? t('vNoMic') : '';
+    };
+    rec.start(250);
+    markTested('camera');
+    recUI(true);
+    $('#cRecHint').textContent = t('vRecording');
+    const t0 = performance.now();
+    recIv = setInterval(() => {
+      const s = (performance.now() - t0) / 1000;
+      $('#cBadge').textContent = `● REC ${s.toFixed(1)} / ${D} ${t('sec')}`;
+      $('#cProg').style.width = Math.min(100, s / D * 100) + '%';
+      if (s >= D) stopRec();
+    }, 100);
+  };
+  $('#cRec').onclick = () => (rec && rec.state === 'recording') ? stopRec() : startRec();
+
+  /* --- camera --- */
   const stop = () => {
-    if (stream) stream.getTracks().forEach(t => t.stop());
+    stopRec();
+    if (stream) stream.getTracks().forEach(x => x.stop());
     stream = null; vid.srcObject = null;
     clearInterval(fpsIv);
     if (fpsId && vid.cancelVideoFrameCallback) vid.cancelVideoFrameCallback(fpsId);
-    $('#cPh').hidden = false; $('#cSnap').disabled = true;
-    $('#cStart').textContent = 'Start camera'; $('#cStart').classList.add('primary');
+    $('#cPh').hidden = false; $('#cSnap').disabled = true; $('#cRec').disabled = true;
+    $('#cStart').textContent = t('startCam'); $('#cStart').classList.add('primary');
   };
   const start = async () => {
     stop();
@@ -693,17 +1095,17 @@ function renderCamera(el) {
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('unsupported');
       stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { deviceId: dev ? { exact: dev } : undefined, width: { ideal: w }, height: { ideal: h } } });
-      if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
-    } catch (e) { stream = null; showMediaError($('#cMsg'), e, 'camera'); return; }
+      if (!alive) { stream.getTracks().forEach(x => x.stop()); return; }
+    } catch (e) { stream = null; showMediaError($('#cMsg'), e); return; }
     markTested('camera');
     vid.srcObject = stream;
-    $('#cPh').hidden = true; $('#cSnap').disabled = false;
-    $('#cStart').textContent = 'Stop camera'; $('#cStart').classList.remove('primary');
+    $('#cPh').hidden = true; $('#cSnap').disabled = false; $('#cRec').disabled = !window.MediaRecorder;
+    $('#cStart').textContent = t('stopCam'); $('#cStart').classList.remove('primary');
     const track = stream.getVideoTracks()[0];
     await fillDevices($('#cDev'), 'videoinput', track.getSettings().deviceId);
     $('#cN').textContent = track.label || '—';
     const caps = track.getCapabilities ? track.getCapabilities() : null;
-    $('#cMax').textContent = caps && caps.width ? `${caps.width.max}×${caps.height.max}${caps.frameRate ? ' @ ' + Math.round(caps.frameRate.max) + ' fps' : ''}` : 'Unknown';
+    $('#cMax').textContent = caps && caps.width ? `${caps.width.max}×${caps.height.max}${caps.frameRate ? ' @ ' + Math.round(caps.frameRate.max) + ' fps' : ''}` : t('unknown');
     const showRes = () => { $('#cR').textContent = vid.videoWidth ? `${vid.videoWidth}×${vid.videoHeight}` : '—'; };
     vid.onloadedmetadata = vid.onresize = showRes;
     if (vid.requestVideoFrameCallback) {
@@ -727,12 +1129,12 @@ function renderCamera(el) {
     c.toBlob(b => {
       const u = URL.createObjectURL(b); urls.push(u);
       const a = document.createElement('a');
-      a.href = u; a.download = `camera-test-${Date.now()}.png`; a.title = 'Click to download';
-      a.innerHTML = `<img src="${u}" alt="Snapshot">`;
+      a.href = u; a.download = `photo-test_${stamp()}.png`; a.title = t('dlClick');
+      a.innerHTML = `<img src="${u}" alt="">`;
       $('#cShots').prepend(a);
     }, 'image/png');
   };
-  return () => { alive = false; stop(); urls.forEach(URL.revokeObjectURL); };
+  return () => { alive = false; stop(); clearInterval(recIv); if (recMic) recMic.getTracks().forEach(x => x.stop()); urls.forEach(URL.revokeObjectURL); if (recUrl) URL.revokeObjectURL(recUrl); };
 }
 
 /* =====================================================================
@@ -741,23 +1143,24 @@ function renderCamera(el) {
 function renderMic(el) {
   el.innerHTML = `
     <div class="toolbar">
-      <button class="primary" id="aStart">Start microphone</button>
-      <select id="aDev"><option value="">Default microphone</option></select>
-      <label class="chk"><input type="checkbox" id="aEC"> Echo cancellation</label>
-      <label class="chk"><input type="checkbox" id="aNS"> Noise suppression</label>
-      <label class="chk"><input type="checkbox" id="aAGC"> Auto gain</label>
+      <button class="primary" id="aStart">${t('startMic')}</button>
+      <select id="aDev"><option value="">${t('defMic')}</option></select>
+      <label class="chk"><input type="checkbox" id="aEC"> ${t('ec')}</label>
+      <label class="chk"><input type="checkbox" id="aNS"> ${t('ns')}</label>
+      <label class="chk"><input type="checkbox" id="aAGC"> ${t('agc')}</label>
     </div>
     <div class="msg" id="aMsg" hidden></div>
     <div class="panel">
       <div class="meter"><div class="meter-fill" id="aFill"></div><div class="meter-peak" id="aPeak"></div></div>
-      <div class="row-between small muted"><span id="aDb">Level: —</span><span id="aInfo"></span></div>
+      <div class="row-between small muted"><span id="aDb">${t('level')}: —</span><span id="aInfo"></span></div>
       <canvas id="aWave"></canvas>
     </div>
     <div class="panel rec">
-      <div class="rec-row"><button id="aRec" disabled>● Record (up to 10 s)</button><span id="aTimer" class="muted"></span></div>
-      <div class="muted small" id="aRecHint">Start the microphone, record a few words, and the recording will play back automatically.</div>
+      <div class="rec-row"><button id="aRec" disabled>${t('recBtn')}</button><span id="aTimer" class="muted"></span></div>
+      <div class="muted small" id="aRecHint">${t('micHint')}</div>
       <audio id="aPlay" controls hidden></audio>
-      <label class="chk"><input type="checkbox" id="aMon" disabled> Hear yourself live (use headphones to avoid feedback)</label>
+      <div><a class="btn" id="aDl" hidden>${t('dlAudio')}</a></div>
+      <label class="chk"><input type="checkbox" id="aMon" disabled> ${t('monitor')}</label>
     </div>`;
   let stream = null, ctx = null, an = null, src = null, mon = null, raf = 0, rec = null, chunks = [], recT0 = 0, recIv = 0, url = null, alive = true, peak = 0;
   const cv = $('#aWave'), g = cv.getContext('2d');
@@ -765,12 +1168,12 @@ function renderMic(el) {
   const stop = () => {
     stopRec();
     cancelAnimationFrame(raf);
-    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (stream) stream.getTracks().forEach(x => x.stop());
     if (ctx) ctx.close();
     stream = ctx = an = src = mon = null;
     $('#aRec').disabled = true; $('#aMon').disabled = true; $('#aMon').checked = false;
-    $('#aStart').textContent = 'Start microphone'; $('#aStart').classList.add('primary');
-    $('#aFill').style.width = '0'; $('#aPeak').style.left = '0'; $('#aDb').textContent = 'Level: —';
+    $('#aStart').textContent = t('startMic'); $('#aStart').classList.add('primary');
+    $('#aFill').style.width = '0'; $('#aPeak').style.left = '0'; $('#aDb').textContent = t('level') + ': —';
     g.clearRect(0, 0, cv.width, cv.height);
   };
   const start = async () => {
@@ -780,21 +1183,21 @@ function renderMic(el) {
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('unsupported');
       stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: dev ? { exact: dev } : undefined, echoCancellation: $('#aEC').checked, noiseSuppression: $('#aNS').checked, autoGainControl: $('#aAGC').checked }, video: false });
-      if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
-    } catch (e) { stream = null; showMediaError($('#aMsg'), e, 'microphone'); return; }
+      if (!alive) { stream.getTracks().forEach(x => x.stop()); return; }
+    } catch (e) { stream = null; showMediaError($('#aMsg'), e); return; }
     markTested('microphone');
     const track = stream.getAudioTracks()[0];
     await fillDevices($('#aDev'), 'audioinput', track.getSettings().deviceId);
     const st = track.getSettings();
-    $('#aInfo').textContent = [track.label, st.sampleRate && (st.sampleRate / 1000) + ' kHz', st.channelCount && (st.channelCount === 1 ? 'mono' : st.channelCount + ' ch')].filter(Boolean).join(' · ');
+    $('#aInfo').textContent = [track.label, st.sampleRate && (st.sampleRate / 1000) + ' ' + t('khz'), st.channelCount && (st.channelCount === 1 ? t('mono') : st.channelCount + ' ' + t('ch'))].filter(Boolean).join(' · ');
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     src = ctx.createMediaStreamSource(stream);
     an = ctx.createAnalyser(); an.fftSize = 2048;
     mon = ctx.createGain(); mon.gain.value = 0;
     src.connect(an); src.connect(mon); mon.connect(ctx.destination);
     $('#aRec').disabled = !window.MediaRecorder; $('#aMon').disabled = false;
-    if (!window.MediaRecorder) $('#aRecHint').textContent = 'Recording is not supported in this browser.';
-    $('#aStart').textContent = 'Stop microphone'; $('#aStart').classList.remove('primary');
+    if (!window.MediaRecorder) $('#aRecHint').textContent = t('recUnsup');
+    $('#aStart').textContent = t('stopMic'); $('#aStart').classList.remove('primary');
     const buf = new Float32Array(an.fftSize);
     const draw = () => {
       an.getFloatTimeDomainData(buf);
@@ -805,7 +1208,7 @@ function renderMic(el) {
       peak = Math.max(pct, peak - 0.4);
       $('#aFill').style.width = pct + '%';
       $('#aPeak').style.left = peak + '%';
-      $('#aDb').textContent = 'Level: ' + (db < -99 ? '−∞' : db.toFixed(1)) + ' dB';
+      $('#aDb').textContent = t('level') + ': ' + (db < -99 ? '−∞' : db.toFixed(1)) + ' ' + t('db');
       const dpr = window.devicePixelRatio || 1, W = cv.clientWidth * dpr, H = cv.clientHeight * dpr;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       g.clearRect(0, 0, W, H);
@@ -823,27 +1226,29 @@ function renderMic(el) {
   $('#aRec').onclick = () => {
     if (rec && rec.state === 'recording') { stopRec(); return; }
     chunks = [];
-    try { rec = new MediaRecorder(stream); } catch (e) { $('#aRecHint').textContent = 'Recording failed: ' + e.message; return; }
+    try { rec = new MediaRecorder(stream); } catch (e) { $('#aRecHint').textContent = t('recFail') + e.message; return; }
     rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
     rec.onstop = () => {
       clearInterval(recIv);
-      $('#aRec').textContent = '● Record again (up to 10 s)'; $('#aRec').classList.remove('recording');
+      $('#aRec').textContent = t('recAgain'); $('#aRec').classList.remove('recording');
       $('#aTimer').textContent = '';
-      if (!chunks.length) return;
+      if (!alive || !chunks.length) return;
       if (url) URL.revokeObjectURL(url);
-      url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }));
+      const type = (rec.mimeType || 'audio/webm').split(';')[0];
+      url = URL.createObjectURL(new Blob(chunks, { type }));
       const p = $('#aPlay'); p.src = url; p.hidden = false;
-      $('#aRecHint').textContent = 'Playing back your recording…';
-      p.onended = () => { $('#aRecHint').textContent = 'Use the player to listen again.'; };
-      p.play().catch(() => { $('#aRecHint').textContent = 'Press play to hear your recording.'; });
+      const dl = $('#aDl'); dl.href = url; dl.download = `voice-test_${stamp()}.${/mp4|aac/.test(type) ? 'm4a' : /ogg/.test(type) ? 'ogg' : 'webm'}`; dl.hidden = false;
+      $('#aRecHint').textContent = t('playing');
+      p.onended = () => { $('#aRecHint').textContent = t('listenAgain'); };
+      p.play().catch(() => { $('#aRecHint').textContent = t('pressPlay'); });
     };
     rec.start();
     recT0 = performance.now();
-    $('#aRec').textContent = '■ Stop & play back'; $('#aRec').classList.add('recording');
-    $('#aRecHint').textContent = 'Recording… say something!';
+    $('#aRec').textContent = t('stopPlay'); $('#aRec').classList.add('recording');
+    $('#aRecHint').textContent = t('sayIt');
     recIv = setInterval(() => {
       const s = (performance.now() - recT0) / 1000;
-      $('#aTimer').textContent = s.toFixed(1) + ' s / 10 s';
+      $('#aTimer').textContent = `${s.toFixed(1)} / 10 ${t('sec')}`;
       if (s >= 10) stopRec();
     }, 100);
   };
@@ -886,14 +1291,14 @@ async function webgpuInfo() {
 }
 function measureHz() {
   return new Promise(res => {
-    const t = []; let last = 0, n = 0;
-    const f = ts => {
-      if (last) t.push(ts - last);
-      last = ts;
+    const ts = []; let last = 0, n = 0;
+    const f = now => {
+      if (last) ts.push(now - last);
+      last = now;
       if (++n < 90) requestAnimationFrame(f);
       else {
-        t.sort((a, b) => a - b);
-        const hz = 1000 / t[Math.floor(t.length / 2)];
+        ts.sort((a, b) => a - b);
+        const hz = 1000 / ts[Math.floor(ts.length / 2)];
         const common = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280, 300, 360, 480, 500];
         const near = common.find(c => Math.abs(c - hz) / c < 0.04);
         res(near || Math.round(hz));
@@ -907,7 +1312,7 @@ function detectOS(hi) {
   let m;
   if (/Win/i.test(plat) || /Windows NT/.test(ua)) {
     if (hi.platformVersion) { const maj = parseInt(hi.platformVersion, 10); return maj >= 13 ? 'Windows 11' : maj > 0 ? 'Windows 10' : 'Windows 7 / 8.1'; }
-    return 'Windows 10 or 11';
+    return 'Windows 10 / 11';
   }
   if (/Android/i.test(ua) || plat === 'Android') return 'Android' + ((m = ua.match(/Android ([\d.]+)/)) ? ' ' + m[1] : hi.platformVersion ? ' ' + hi.platformVersion : '');
   if (/iPhone|iPad|iPod/.test(ua)) return 'iOS / iPadOS' + ((m = ua.match(/OS (\d+[_\d]*)/)) ? ' ' + m[1].replace(/_/g, '.') : '');
@@ -917,7 +1322,7 @@ function detectOS(hi) {
   }
   if (/CrOS/.test(ua) || /Chrome OS/i.test(plat)) return 'ChromeOS';
   if (/Linux/i.test(plat) || /Linux/.test(ua)) return 'Linux';
-  return plat || 'Unknown';
+  return plat || '—';
 }
 function detectBrowser(hi) {
   const list = hi.fullVersionList || (navigator.userAgentData && navigator.userAgentData.brands);
@@ -932,13 +1337,13 @@ function detectBrowser(hi) {
   if ((m = ua.match(/Firefox\/([\d.]+)/))) return 'Firefox ' + m[1];
   if ((m = ua.match(/Chrome\/([\d.]+)/))) return 'Chrome ' + m[1];
   if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
-  return 'Unknown';
+  return '—';
 }
 function renderSysinfo(el) {
   el.innerHTML = `
-    <p class="hint">This is what your browser is willing to share. For privacy, browsers hide some details such as the exact CPU model, and they cap the reported RAM.</p>
-    <div class="toolbar"><button id="sysCopy">Copy as text</button><span class="muted small" id="sysCopied"></span></div>
-    <div class="sys-grid" id="sys"><div class="panel muted">Detecting your hardware…</div></div>`;
+    <p class="hint">${t('sysHint')}</p>
+    <div class="toolbar"><button id="sysCopy">${t('copyText')}</button><span class="muted small" id="sysCopied"></span></div>
+    <div class="sys-grid" id="sys"><div class="panel muted">${t('detecting')}</div></div>`;
   markTested('sysinfo');
   let alive = true;
   let groups = [];
@@ -955,116 +1360,172 @@ function renderSysinfo(el) {
     if (!alive) return;
     const gl = webglInfo();
 
-    // Processor
     let arch = hi.architecture ? (hi.architecture === 'x86' && hi.bitness === '64' ? 'x86-64 (64-bit)' : `${hi.architecture}${hi.bitness ? ' (' + hi.bitness + '-bit)' : ''}`) : null;
     if (!arch) arch = /arm|aarch64/i.test(ua) ? 'ARM' : /x86_64|Win64|x64|amd64|WOW64/i.test(ua) ? 'x86-64 (64-bit)' : null;
     const cpu = [
-      ['Logical processors', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' threads' : 'Not reported', 'Usually physical cores × 2 on CPUs with Hyper-Threading / SMT'],
-      ['Architecture', arch || 'Not reported'],
-      ['Model name', 'Not available', 'Browsers don\'t expose the CPU model'],
+      [t('logical'), navigator.hardwareConcurrency ? t('threads')(navigator.hardwareConcurrency) : t('notReported'), t('threadsNote')],
+      [t('arch'), arch || t('notReported')],
+      [t('model'), t('notAvail'), t('cpuNote')],
     ];
-    // GPU
     const gpuRows = [];
     if (gl) {
-      gpuRows.push(['Graphics card', cleanGpu(gl.renderer) || 'Hidden by browser']);
-      if (gpu2 && gpu2.vendor) gpuRows.push(['Vendor', gpu2.vendor[0].toUpperCase() + gpu2.vendor.slice(1) + (gpu2.arch ? ' · ' + gpu2.arch : '')]);
-      else if (gl.vendor) gpuRows.push(['Vendor', gl.vendor]);
-      gpuRows.push(['Renderer string', gl.renderer, 'Raw value reported by WebGL']);
-      gpuRows.push(['Graphics APIs', [gl.ver, gpu2 ? 'WebGPU' : null].filter(Boolean).join(', ')]);
-      gpuRows.push(['Max texture size', gl.maxTex + ' px']);
-    } else gpuRows.push(['Graphics card', 'Unavailable', 'WebGL is disabled or unsupported']);
-    // Memory
+      gpuRows.push([t('gpuCard'), cleanGpu(gl.renderer) || t('hiddenBy')]);
+      if (gpu2 && gpu2.vendor) gpuRows.push([t('vendor'), gpu2.vendor[0].toUpperCase() + gpu2.vendor.slice(1) + (gpu2.arch ? ' · ' + gpu2.arch : '')]);
+      else if (gl.vendor) gpuRows.push([t('vendor'), gl.vendor]);
+      gpuRows.push([t('renderer'), gl.renderer, t('rawWebgl')]);
+      gpuRows.push([t('apis'), [gl.ver, gpu2 ? 'WebGPU' : null].filter(Boolean).join(', ')]);
+      gpuRows.push([t('maxTex'), gl.maxTex + ' ' + t('px')]);
+    } else gpuRows.push([t('gpuCard'), t('notAvail'), t('webglOff')]);
     const dm = navigator.deviceMemory;
-    const mem = [
-      ['RAM', dm ? (dm >= 8 ? `At least ${dm} GB` : `About ${dm} GB`) : 'Not reported', dm ? 'Browsers round this value and cap it (often at 8 GB)' : 'This browser doesn\'t share memory size'],
-    ];
-    // Display
+    const mem = [[t('ram'), dm ? (dm >= 8 ? t('atLeast')(dm) : t('about')(dm)) : t('notReported'), dm ? t('ramNote') : t('ramNone')]];
     const dpr = window.devicePixelRatio || 1;
     const disp = [
-      ['Screen resolution', `${Math.round(screen.width * dpr)} × ${Math.round(screen.height * dpr)}`, `${screen.width} × ${screen.height} at ${Math.round(dpr * 100)}% scaling`],
-      ['Refresh rate', '≈ ' + hz + ' Hz', 'Measured. May read lower if the browser throttles or battery saver is on'],
-      ['Color depth', screen.colorDepth + '-bit'],
-      ['HDR', matchMedia('(dynamic-range: high)').matches ? 'Supported' : 'Not detected'],
-      ['Touch screen', navigator.maxTouchPoints > 0 ? `Yes (${navigator.maxTouchPoints} touch points)` : 'No'],
+      [t('screenRes'), `${Math.round(screen.width * dpr)} × ${Math.round(screen.height * dpr)}`, t('scaling')(screen.width, screen.height, Math.round(dpr * 100))],
+      [t('refresh'), '≈ ' + hz + ' ' + t('hz'), t('refreshNote')],
+      [t('colorDepth'), t('bits')(screen.colorDepth)],
+      ['HDR', matchMedia('(dynamic-range: high)').matches ? t('supported') : t('notDetected')],
+      [t('touch'), navigator.maxTouchPoints > 0 ? t('yesTouch')(navigator.maxTouchPoints) : t('no')],
     ];
-    // System
     const sys = [
-      ['Operating system', detectOS(hi)],
-      ['Browser', detectBrowser(hi)],
-      ['Device model', hi.model || null],
-      ['Language', navigator.language],
-      ['Time zone', Intl.DateTimeFormat().resolvedOptions().timeZone],
-      ['Connection', navigator.connection && navigator.connection.effectiveType ? `${navigator.connection.effectiveType.toUpperCase()}${navigator.connection.downlink ? ' · ~' + navigator.connection.downlink + ' Mbps' : ''}` : null, 'Browser estimate, not a speed test'],
+      [t('os'), detectOS(hi)],
+      [t('browser'), detectBrowser(hi)],
+      [t('devModel'), hi.model || null],
+      [t('language'), navigator.language],
+      [t('tz'), Intl.DateTimeFormat().resolvedOptions().timeZone],
+      [t('conn'), navigator.connection && navigator.connection.effectiveType ? `${navigator.connection.effectiveType.toUpperCase()}${navigator.connection.downlink ? ' · ~' + navigator.connection.downlink + ' ' + t('mbps') : ''}` : null, t('connNote')],
     ].filter(r => r[1]);
     groups = [
-      ['Processor', ICONS.sysinfo, cpu],
-      ['Graphics', ICONS.gpu, gpuRows],
-      ['Memory', ICONS.memory, mem],
-      ['Display', ICONS.monitor, disp],
-      ['System & browser', ICONS.globe, sys],
+      [t('gCpu'), ICONS.sysinfo, cpu],
+      [t('gGpu'), ICONS.gpu, gpuRows],
+      [t('gMem'), ICONS.memory, mem],
+      [t('gDisp'), ICONS.monitor, disp],
+      [t('gSys'), ICONS.globe, sys],
     ];
-    if (batt) groups.push(['Battery', ICONS.battery, [
-      ['Level', Math.round(batt.level * 100) + '%'],
-      ['Status', batt.charging ? 'Charging' + (isFinite(batt.chargingTime) && batt.chargingTime > 0 ? ` (full in ~${Math.round(batt.chargingTime / 60)} min)` : '') : 'On battery' + (isFinite(batt.dischargingTime) ? ` (~${Math.round(batt.dischargingTime / 60)} min left)` : '')],
+    if (batt) groups.push([t('gBatt'), ICONS.battery, [
+      [t('level'), Math.round(batt.level * 100) + '%'],
+      [t('status'), batt.charging
+        ? t('charging') + (isFinite(batt.chargingTime) && batt.chargingTime > 0 ? t('fullIn')(Math.round(batt.chargingTime / 60)) : '')
+        : t('onBatt') + (isFinite(batt.dischargingTime) ? t('leftMin')(Math.round(batt.dischargingTime / 60)) : '')],
     ]]);
-    $('#sys').innerHTML = groups.map(([t, ic, rows]) => `
-      <div class="panel"><h3>${ic}${t}</h3>${rows.map(([k, v, n]) => `<div class="sys-row"><div class="k">${esc(k)}</div><div class="v">${esc(v)}${n ? `<span class="n">${esc(n)}</span>` : ''}</div></div>`).join('')}</div>`).join('');
+    $('#sys').innerHTML = groups.map(([title, ic, rows]) => `
+      <div class="panel"><h3>${ic}${esc(title)}</h3>${rows.map(([k, v, n]) => `<div class="sys-row"><div class="k">${esc(k)}</div><div class="v">${esc(v)}${n ? `<span class="n">${esc(n)}</span>` : ''}</div></div>`).join('')}</div>`).join('');
   })();
   $('#sysCopy').onclick = async () => {
-    const txt = groups.map(([t, , rows]) => `== ${t} ==\n` + rows.map(([k, v]) => `${k}: ${v}`).join('\n')).join('\n\n');
-    try { await navigator.clipboard.writeText(txt); $('#sysCopied').textContent = 'Copied!'; }
-    catch (e) { $('#sysCopied').textContent = 'Copy failed. Your browser blocked clipboard access.'; }
+    const txt = groups.map(([title, , rows]) => `== ${title} ==\n` + rows.map(([k, v]) => `${k}: ${v}`).join('\n')).join('\n\n');
+    try { await navigator.clipboard.writeText(txt); $('#sysCopied').textContent = t('copied'); }
+    catch (e) { $('#sysCopied').textContent = t('copyFail'); }
     setTimeout(() => { $('#sysCopied').textContent = ''; }, 2500);
   };
   return () => { alive = false; };
 }
 
 /* =====================================================================
+   AD BANNER
+   ===================================================================== */
+let adIdx = 0, adTimer = 0;
+function renderAd() {
+  const box = $('#ad');
+  const items = (ADS && ADS.items || []).filter(a => a && a.image);
+  box.innerHTML = `<div class="ad-label">${t('ad')}</div>
+    <div class="ad-box">
+      <div class="ad-ph" id="adPh"${items.length ? ' hidden' : ''}><div>${t('adPh')}</div></div>
+      ${items.map((a, i) => `<a href="${esc(a.link || '#')}" ${a.link ? 'target="_blank" rel="noopener sponsored"' : ''} class="${i === adIdx % items.length ? 'show' : ''}"><img src="${esc(a.image)}" alt="${esc(a.alt || '')}" loading="lazy"></a>`).join('')}
+    </div>
+    ${items.length > 1 ? `<div class="ad-dots">${items.map((_, i) => `<i data-i="${i}" class="${i === adIdx % items.length ? 'on' : ''}"></i>`).join('')}</div>` : ''}`;
+  const slides = [...box.querySelectorAll('.ad-box a')];
+  const dots = [...box.querySelectorAll('.ad-dots i')];
+  // If an image can't load, drop it; if none load, show the placeholder
+  let broken = 0;
+  slides.forEach(s => s.querySelector('img').onerror = () => {
+    s.remove(); broken++;
+    if (broken === slides.length) $('#adPh').hidden = false;
+  });
+  const show = i => {
+    const live = [...box.querySelectorAll('.ad-box a')];
+    if (!live.length) return;
+    adIdx = i % live.length;
+    live.forEach((s, k) => s.classList.toggle('show', k === adIdx));
+    dots.forEach((d, k) => d.classList.toggle('on', k === adIdx));
+  };
+  dots.forEach(d => d.onclick = () => { show(+d.dataset.i); restart(); });
+  const restart = () => {
+    clearInterval(adTimer);
+    if (items.length > 1) adTimer = setInterval(() => show(adIdx + 1), Math.max(2, ADS.rotateSeconds || 8) * 1000);
+  };
+  restart();
+}
+
+/* =====================================================================
    PAGES + ROUTER
    ===================================================================== */
 const PAGES = [
-  { id: 'keyboard', title: 'Keyboard', desc: 'Check every key, key combos and ghosting', render: renderKeyboard },
-  { id: 'mouse', title: 'Mouse', desc: 'Buttons, scroll wheel, double-click and polling rate', render: renderMouse },
-  { id: 'speakers', title: 'Speakers', desc: 'Left/right channels, test tones and a frequency sweep', render: renderSpeakers },
-  { id: 'gamepad', title: 'Gamepad', desc: 'Buttons, sticks, triggers, drift and vibration', render: renderGamepad },
-  { id: 'camera', title: 'Camera', desc: 'Live preview, resolution, frame rate and snapshots', render: renderCamera },
-  { id: 'microphone', title: 'Microphone', desc: 'Level meter. Record your voice and play it back', render: renderMic },
-  { id: 'sysinfo', title: 'System Info', desc: 'CPU, GPU, memory, display and OS details', render: renderSysinfo },
+  { id: 'keyboard', render: renderKeyboard },
+  { id: 'mouse', render: renderMouse },
+  { id: 'speakers', render: renderSpeakers },
+  { id: 'gamepad', render: renderGamepad },
+  { id: 'camera', render: renderCamera },
+  { id: 'microphone', render: renderMic },
+  { id: 'sysinfo', render: renderSysinfo },
 ];
 
 function renderHome(el) {
   el.innerHTML = `
-    <div class="intro"><h2>What do you want to test?</h2><p class="muted" style="margin:0">Pick a device below. Everything runs in your browser, with no downloads.</p></div>
+    <div class="intro"><h2>${t('homeH')}</h2><p class="muted" style="margin:0">${t('homeSub')}</p></div>
     <div class="cards">${PAGES.map(p => `
       <a class="card" href="#${p.id}">
-        ${testedSet.has(p.id) ? '<span class="badge">✓ Tested</span>' : ''}
+        ${testedSet.has(p.id) ? `<span class="badge">${t('tested')}</span>` : ''}
         <div class="icon">${ICONS[p.id]}</div>
-        <h3>${p.title}</h3><p>${p.desc}</p>
+        <h3>${t('p_' + p.id)}</h3><p>${t('d_' + p.id)}</p>
       </a>`).join('')}</div>
-    ${testedSet.size ? '<p style="margin-top:18px"><button class="reset-link" id="clearTested">Clear "tested" marks</button></p>' : ''}`;
+    ${testedSet.size ? `<p style="margin-top:18px"><button class="reset-link" id="clearTested">${t('clearTested')}</button></p>` : ''}`;
   const c = $('#clearTested');
   if (c) c.onclick = () => { testedSet.clear(); try { localStorage.removeItem(STORE); } catch (e) {} renderHome(el); };
 }
 
 let cleanup = null;
-const app = $('#app'), titleEl = $('#title'), backBtn = $('#back');
-backBtn.onclick = () => { location.hash = ''; };
+const app = $('#app');
+function applyChrome() {
+  document.documentElement.lang = lang;
+  $('#appTitle').textContent = t('appTitle');
+  $('#backTxt').textContent = ' ' + t('allTests');
+  $('#footer').textContent = t('footer');
+  document.querySelectorAll('#langSel button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+}
 function route() {
   if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
   const page = PAGES.find(p => p.id === location.hash.slice(1));
   app.innerHTML = '';
   window.scrollTo(0, 0);
   if (!page) {
-    titleEl.textContent = 'Hardware Tester'; backBtn.hidden = true; document.title = 'Hardware Tester';
+    $('#back').hidden = true;
+    document.title = t('appTitle');
     renderHome(app);
     return;
   }
-  backBtn.hidden = false;
-  titleEl.textContent = page.title + ' test';
-  document.title = page.title + ' test · Hardware Tester';
-  cleanup = page.render(app) || null;
+  $('#back').hidden = false;
+  const name = t('p_' + page.id);
+  document.title = name + ' · ' + t('appTitle');
+  app.innerHTML = `<div class="page-head"><h2>${esc(t('pageTitle')(name))}</h2></div><div id="page"></div>`;
+  cleanup = page.render($('#page')) || null;
 }
+const goHome = e => {
+  if (e) e.preventDefault();
+  if (location.hash && location.hash !== '#') location.hash = '';
+  else route();
+};
+$('#brand').onclick = goHome;
+$('#back').onclick = goHome;
+document.querySelectorAll('#langSel button').forEach(b => b.onclick = () => {
+  if (b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  applyChrome();
+  renderAd();
+  route();
+});
 window.addEventListener('hashchange', route);
+applyChrome();
+renderAd();
 route();
 })();
 </script>
